@@ -3,7 +3,12 @@
 </script>
 
 <template>
-    <div class="flex justify-center items-center min-h-screen">
-        <slot />
+    <div class="flex flex-col min-h-screen">
+        <header>
+            <AppNavBar />
+        </header>
+        <UContainer as="main">
+            <slot />
+        </UContainer>
     </div>
 </template>
