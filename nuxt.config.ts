@@ -9,10 +9,7 @@ export default defineNuxtConfig({
     css: [
         "~/assets/css/main.css",
     ],
-    modules: [
-        "@nuxt/eslint",
-        "@nuxt/ui",
-    ],
+    modules: ["@nuxt/eslint", "@nuxt/ui", "@pinia/nuxt"],
     eslint: {
         config: {
             standalone: false,

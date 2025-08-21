@@ -28,10 +28,12 @@ const items = ref<NavigationMenuItem[][]>([
             class="mb-2"
         >
             <template #colorMode>
-                <AppColorModeButton />
+                <ClientOnly>
+                    <AppColorModeButton />
+                </ClientOnly>
             </template>
             <template #signIn>
-                <UButton>Sign In</UButton>
+                <AuthButton />
             </template>
         </UNavigationMenu>
     </UContainer>
