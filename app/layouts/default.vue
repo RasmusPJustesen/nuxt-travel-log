@@ -7,7 +7,7 @@
         <header>
             <AppNavBar />
         </header>
-        <UContainer as="main">
+        <UContainer as="main" class="flex-1">
             <slot />
         </UContainer>
     </div>
