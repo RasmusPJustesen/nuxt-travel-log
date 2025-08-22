@@ -9,7 +9,7 @@ export default defineNuxtConfig({
     css: [
         "~/assets/css/main.css",
     ],
-    modules: ["@nuxt/eslint", "@nuxt/ui", "@pinia/nuxt"],
+    modules: ["@nuxt/eslint", "@nuxt/ui", "@pinia/nuxt", "nuxt-csurf"],
     eslint: {
         config: {
             standalone: false,
@@ -18,6 +18,12 @@ export default defineNuxtConfig({
     vite: {
         plugins: [
             tailwindcss(),
+        ],
+    },
+    imports: {
+        dirs: [
+            "../shared/types",
+            "../shared/utils",
         ],
     },
 })
