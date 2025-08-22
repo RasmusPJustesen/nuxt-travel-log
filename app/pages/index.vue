@@ -1,5 +1,5 @@
 <script setup lang="ts">
-
+const authStore = useAuthStore()
 </script>
 
 <template>
@@ -9,7 +9,13 @@
                 Travel Log
             </h1>
             <p>Keep track of your journeys</p>
-            <AuthButton class="mt-4" />
+            <AuthButton v-if="!authStore.user" class="mt-4" />
+            <UButton
+                v-else
+                label="View your map"
+                class="mt-4"
+                to="/dashboard"
+            />
         </section>
     </div>
 </template>
