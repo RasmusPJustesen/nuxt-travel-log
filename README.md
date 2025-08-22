@@ -1,7 +1,7 @@
 # Nuxt Travel log
 
 This project is following this tutorial
-[https://youtu.be/DK93dqmJJYg?si=VtlkImD4n3VZ49_M&t=6984](https://youtu.be/DK93dqmJJYg?si=48mgBC_F1XeE25HE&t=7285)
+https://youtu.be/DK93dqmJJYg?si=haVmf4zPBjm6yH6O&t=13631
 
 ## Setup
 
