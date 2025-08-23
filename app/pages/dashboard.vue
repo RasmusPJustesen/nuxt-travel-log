@@ -15,9 +15,10 @@ onMounted(() => {
 
 <template>
     <div class="flex-1 flex">
-        <AppSideBar />
-        <div class="flex-1">
+        <AppSideBar class="z-100" />
+        <div class="flex-1 flex flex-col">
             <NuxtPage />
+            <AppMap class="flex-1" />
         </div>
     </div>
 </template>
