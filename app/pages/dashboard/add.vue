@@ -38,7 +38,7 @@ async function onSubmit() {
         const error = e as FetchError
         toast.add({
             title: "Error",
-            description: error.statusMessage || "An error occurred while submitting the form.",
+            description: error.data?.statusMessage || error.statusMessage || "An error occurred while submitting the form.",
             color: "error",
         })
         console.error("Error inserting location:", error.data?.data)
