@@ -30,14 +30,12 @@ const items = computed<NavigationMenuItem[][]>(() => {
                         slot: "loading" as const,
                     },
                 ]
-            : (sidebarStore.sidebarItems.length > 0
-                    ? sidebarStore.sidebarItems.map(item => ({
-                            label: item.label,
-                            icon: item.icon,
-                            to: item.to,
-                            exact: true,
-                        }))
-                    : []),
+            : sidebarStore.sidebarItems.map(item => ({
+                    label: item.label,
+                    icon: item.icon,
+                    to: item.to,
+                    exact: true,
+                })),
         [
             {
                 label: "Sign Out",

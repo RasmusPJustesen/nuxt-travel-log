@@ -1,19 +1,9 @@
 <script setup lang="ts">
-const { data: locations, status } = await useLazyFetch("/api/locations")
+const locationStore = useLocationStore()
+const { locations, status } = storeToRefs(locationStore)
 
-const sidebarStore = useSidebarStore()
-
-watchEffect(() => {
-    if (locations.value) {
-        sidebarStore.loading = false
-        sidebarStore.sidebarItems = locations.value.map(location => ({
-            id: `location-${location.id}`,
-            label: location.name,
-            icon: "i-lucide-map-pin",
-            to: `#`,
-        }))
-    }
-    sidebarStore.loading = status.value === "pending"
+onMounted(() => {
+    locationStore.refresh()
 })
 </script>
 
