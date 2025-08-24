@@ -41,6 +41,7 @@ onMounted(() => {
             v-if="mapStore.addedPoint"
             draggable
             :coordinates="[mapStore.addedPoint.long, mapStore.addedPoint.lat]"
+            class-name="z-50"
             @update:coordinates="updateAddedPoint"
         >
             <template #marker>

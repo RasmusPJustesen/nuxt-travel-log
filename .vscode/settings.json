@@ -72,6 +72,7 @@
     ],
     "cSpell.ignoreWords": [
         "indoorequal",
-        "maplibregl"
+        "maplibregl",
+        "nominatim"
     ]
 }

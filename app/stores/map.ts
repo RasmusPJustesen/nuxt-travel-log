@@ -3,7 +3,7 @@ import type { MapPoint } from "~~/shared/types"
 export const useMapStore = defineStore("map", () => {
     const mapPoints = ref<MapPoint[]>([])
     const selectedPoint = ref<MapPoint | null>(null)
-    const addedPoint = ref<MapPoint | null>(null)
+    const addedPoint = ref<MapPoint & { centerMap?: boolean } | null>(null)
 
     async function init() {
         const { useMap } = await import("@indoorequal/vue-maplibre-gl")
@@ -28,7 +28,7 @@ export const useMapStore = defineStore("map", () => {
         })
 
         watch(addedPoint, (newValue, oldValue) => {
-            if (newValue && !oldValue) {
+            if ((newValue && !oldValue) || newValue?.centerMap) {
                 map.map?.flyTo({
                     center: [newValue.long, newValue.lat],
                     speed: 0.8,
