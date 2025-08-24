@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { NominatimResult } from "~~/shared/types"
 import type { FetchError } from "ofetch"
 import type * as z from "zod"
 
@@ -63,6 +64,18 @@ async function onSubmit() {
     }
 }
 
+function searchResultSelected(result: NominatimResult) {
+    state.name = result.display_name
+    mapStore.addedPoint = {
+        id: 1,
+        name: "Added Point",
+        description: "",
+        long: Number(result.lon),
+        lat: Number(result.lat),
+        centerMap: true,
+    }
+}
+
 onMounted(() => {
     mapStore.addedPoint = {
         id: 1,
@@ -110,16 +123,28 @@ onBeforeRouteLeave(() => {
             <UFormField label="Description" name="description">
                 <UTextarea
                     v-model="state.description"
-                    class="w-full p-1"
+                    class="w-full"
                 />
             </UFormField>
 
             <div>
-                <p>Drag the <UIcon name="i-heroicons-map-pin-20-solid" class="text-warning" /> marker to your desired location.</p>
-                <p>Or double click on the map</p>
                 <p class="text-xs text-gray-400">
-                    Current location: {{ formatNumber(state.lat) }}, {{ formatNumber(state.long) }}
+                    Current coordinates: {{ formatNumber(state.lat) }}, {{ formatNumber(state.long) }}
                 </p>
+                <p class="mt-2">
+                    To set the coordinates:
+                </p>
+                <ul class="list-disc list-inside text-sm space-y-1 my-1">
+                    <li>
+                        Drag the <UIcon name="i-heroicons-map-pin-20-solid" class="text-warning" /> marker to your desired location.
+                    </li>
+                    <li>
+                        Double click on the map.
+                    </li>
+                    <li>
+                        Search for a location below.
+                    </li>
+                </ul>
             </div>
 
             <div class="flex justify-end gap-4">
@@ -139,5 +164,7 @@ onBeforeRouteLeave(() => {
                 />
             </div>
         </UForm>
+        <USeparator class="my-6" />
+        <AppPlaceSearch @result-selected="searchResultSelected" />
     </div>
 </template>
