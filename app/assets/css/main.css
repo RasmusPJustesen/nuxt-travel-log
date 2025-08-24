@@ -1,2 +1,60 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+.maplibregl-popup-close-button {
+    @apply px-2;
+}
+html[class="dark"] {
+    .maplibregl-popup-content {
+        @apply text-white bg-gray-800;
+    }
+
+    .maplibregl-popup-content {
+        @apply text-white bg-gray-800;
+    }
+
+    .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+    .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip,
+    .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip {
+        @apply border-t-gray-800;
+    }
+
+    .maplibregl-popup-anchor-top .maplibregl-popup-tip,
+    .maplibregl-popup-anchor-top-right .maplibregl-popup-tip,
+    .maplibregl-popup-anchor-top-left .maplibregl-popup-tip {
+        @apply border-b-gray-800;
+    }
+
+    .maplibregl-popup-anchor-left .maplibregl-popup-tip {
+        @apply border-r-gray-800;
+    }
+
+    .maplibregl-popup-anchor-right .maplibregl-popup-tip {
+        @apply border-l-gray-800;
+    }
+}
+
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: theme("colors.neutral.500") transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-neutral-400;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400;
+}

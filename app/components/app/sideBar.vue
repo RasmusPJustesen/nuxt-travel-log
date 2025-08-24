@@ -4,6 +4,7 @@ import type { NavigationMenuItem } from "@nuxt/ui"
 import { USkeleton } from "#components"
 
 const sidebarStore = useSidebarStore()
+const mapStore = useMapStore()
 
 const items = computed<NavigationMenuItem[][]>(() => {
     return [
@@ -31,10 +32,13 @@ const items = computed<NavigationMenuItem[][]>(() => {
                     },
                 ]
             : sidebarStore.sidebarItems.map(item => ({
+                    slot: "location",
                     label: item.label,
                     icon: item.icon,
                     to: item.to,
                     exact: true,
+                    location: item.location,
+                    active: mapStore.selectedPoint?.id === item.location?.id,
                 })),
         [
             {
@@ -73,6 +77,18 @@ onMounted(() => {
         >
             <template #loading>
                 <USkeleton class="h-6 w-full" />
+            </template>
+            <template #location="{ item }: { item: NavigationMenuItem }">
+                <UButton
+                    variant="link"
+                    class="truncate"
+                    :color="item.active ? 'primary' : 'neutral'"
+                    :label="item.label"
+                    :icon="item.icon"
+                    :to="item.to"
+                    @mouseenter="mapStore.selectedPoint = item.location"
+                    @mouseleave="mapStore.selectedPoint = null"
+                />
             </template>
         </UNavigationMenu>
         <div class="absolute right-0 top-[50%] transform -translate-y-[50%] -translate-x-[-50%]">

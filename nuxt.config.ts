@@ -9,7 +9,13 @@ export default defineNuxtConfig({
     css: [
         "~/assets/css/main.css",
     ],
-    modules: ["@nuxt/eslint", "@nuxt/ui", "@pinia/nuxt", "nuxt-csurf"],
+    modules: [
+        "@nuxt/eslint",
+        "@nuxt/ui",
+        "@pinia/nuxt",
+        "nuxt-csurf",
+        "nuxt-maplibre",
+    ],
     eslint: {
         config: {
             standalone: false,
@@ -19,11 +25,17 @@ export default defineNuxtConfig({
         plugins: [
             tailwindcss(),
         ],
+        optimizeDeps: {
+            include: [
+                "maplibre-gl",
+            ],
+        },
     },
     imports: {
         dirs: [
             "../shared/types",
             "../shared/utils",
+            "../shared/constants",
         ],
     },
 })

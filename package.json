@@ -15,6 +15,7 @@
         "prepare": "husky"
     },
     "dependencies": {
+        "@indoorequal/vue-maplibre-gl": "^8.4.2",
         "@libsql/client": "^0.15.12",
         "@nuxt/eslint": "1.9.0",
         "@nuxt/ui": "^3.3.2",
@@ -25,9 +26,11 @@
         "drizzle-orm": "^0.44.4",
         "drizzle-zod": "^0.8.3",
         "eslint": "^9.33.0",
+        "maplibre-gl": "^5.6.2",
         "nanoid": "^5.1.5",
         "nuxt": "^4.0.3",
         "nuxt-csurf": "1.6.5",
+        "nuxt-maplibre": "1.1.1",
         "pinia": "^3.0.3",
         "slug": "^11.0.0",
         "tailwindcss": "^4.1.12",
@@ -37,6 +40,7 @@
     },
     "devDependencies": {
         "@antfu/eslint-config": "^5.2.1",
+        "@iconify-json/heroicons": "^1.2.2",
         "@iconify-json/lucide": "^1.2.63",
         "@types/slug": "^5.0.9",
         "drizzle-kit": "^0.31.4",

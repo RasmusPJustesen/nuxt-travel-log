@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const locationStore = useLocationStore()
 const { locations, status } = storeToRefs(locationStore)
+const mapStore = useMapStore()
 
 onMounted(() => {
     locationStore.refresh()
@@ -15,11 +16,17 @@ onMounted(() => {
         <div v-if="status === 'pending'">
             <USkeleton class="h-8 w-full" />
         </div>
-        <div v-else-if="locations && locations.length > 0" class="flex flex-wrap mt-4 gap-2">
+        <div v-else-if="locations && locations.length > 0" class="flex flex-nowrap mt-4 gap-2 overflow-auto p-1 custom-scrollbar">
             <UCard
                 v-for="location in locations"
                 :key="location.id"
-                class="h-40 w-72"
+                class="h-40 w-72 mb-2 shrink-0 cursor-pointer border-2"
+                :class="{
+                    'border-primary': mapStore.selectedPoint?.id === location.id,
+                    'border-transparent': mapStore.selectedPoint?.id !== location.id,
+                }"
+                @mouseenter="mapStore.selectedPoint = location"
+                @mouseleave="mapStore.selectedPoint = null"
             >
                 <template #header>
                     <h3 class="text-xl font-semibold">

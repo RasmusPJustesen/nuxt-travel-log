@@ -2,8 +2,9 @@ export const useLocationStore = defineStore("location", () => {
     const { data: locations, status, refresh } = useLazyFetch("/api/locations")
 
     const sidebarStore = useSidebarStore()
+    const mapStore = useMapStore()
 
-    watchEffect(() => {
+    effect(() => {
         if (locations.value) {
             sidebarStore.loading = false
             sidebarStore.sidebarItems = locations.value.map(location => ({
@@ -11,7 +12,9 @@ export const useLocationStore = defineStore("location", () => {
                 label: location.name,
                 icon: "i-lucide-map-pin",
                 to: `#`,
+                location,
             }))
+            mapStore.mapPoints = locations.value
         }
         sidebarStore.loading = status.value === "pending"
     })
