@@ -13,8 +13,9 @@ onMounted(() => {
         <h2 class="text-2xl font-bold">
             Locations
         </h2>
-        <div v-if="status === 'pending'">
-            <USkeleton class="h-8 w-full" />
+        <div v-if="status === 'pending'" class="flex flex-nowrap mt-4 gap-2 overflow-auto p-1 custom-scrollbar mb-[10px]">
+            <USkeleton class="h-40 w-72 mb-2 shrink-0" />
+            <USkeleton class="h-40 w-72 mb-2 shrink-0" />
         </div>
         <div v-else-if="locations && locations.length > 0" class="flex flex-nowrap mt-4 gap-2 overflow-auto p-1 custom-scrollbar">
             <UCard
