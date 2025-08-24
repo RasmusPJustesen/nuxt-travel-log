@@ -33,3 +33,28 @@ html[class="dark"] {
         @apply border-l-gray-800;
     }
 }
+
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: theme("colors.neutral.500") transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-neutral-400;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400;
+}

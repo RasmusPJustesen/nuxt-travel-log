@@ -12,14 +12,9 @@ export const useLocationStore = defineStore("location", () => {
                 label: location.name,
                 icon: "i-lucide-map-pin",
                 to: `#`,
+                location,
             }))
-            mapStore.mapPoints = locations.value.map(location => ({
-                id: location.id,
-                label: location.name,
-                description: location.description,
-                lat: location.lat,
-                long: location.long,
-            }))
+            mapStore.mapPoints = locations.value
         }
         sidebarStore.loading = status.value === "pending"
     })

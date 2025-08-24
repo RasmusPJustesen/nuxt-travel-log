@@ -27,7 +27,8 @@ onMounted(() => {
             <template #marker>
                 <UTooltip
                     :delay-duration="0"
-                    :text="point.label"
+                    :text="point.name"
+                    class="hover:cursor-pointer"
                     :content="{
                         align: 'center',
                         side: 'top',
@@ -36,14 +37,16 @@ onMounted(() => {
                 >
                     <UIcon
                         name="i-heroicons-map-pin-20-solid"
-                        size="28"
-                        class="text-secondary"
+                        :size="mapStore.selectedPoint === point ? 32 : 28"
+                        :class="mapStore.selectedPoint === point ? 'text-primary' : 'text-secondary'"
+                        @mouseenter="mapStore.selectedPoint = point"
+                        @mouseleave="mapStore.selectedPoint = null"
                     />
                 </UTooltip>
             </template>
             <MglPopup>
                 <h3 class="text-lg">
-                    {{ point.label }}
+                    {{ point.name }}
                 </h3>
                 <p v-if="point.description">
                     {{ point.description }}
