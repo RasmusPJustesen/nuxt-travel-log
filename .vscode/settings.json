@@ -66,7 +66,12 @@
         "insertable",
         "libsql",
         "lucide",
+        "maplibre",
         "Stundr",
         "TURSO"
+    ],
+    "cSpell.ignoreWords": [
+        "indoorequal",
+        "maplibregl"
     ]
 }

@@ -4,7 +4,7 @@ export const useLocationStore = defineStore("location", () => {
     const sidebarStore = useSidebarStore()
     const mapStore = useMapStore()
 
-    watchEffect(() => {
+    effect(() => {
         if (locations.value) {
             sidebarStore.loading = false
             sidebarStore.sidebarItems = locations.value.map(location => ({
@@ -16,6 +16,7 @@ export const useLocationStore = defineStore("location", () => {
             mapStore.mapPoints = locations.value.map(location => ({
                 id: location.id,
                 label: location.name,
+                description: location.description,
                 lat: location.lat,
                 long: location.long,
             }))

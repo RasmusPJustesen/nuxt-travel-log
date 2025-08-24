@@ -15,11 +15,11 @@ onMounted(() => {
         <div v-if="status === 'pending'">
             <USkeleton class="h-8 w-full" />
         </div>
-        <div v-else-if="locations && locations.length > 0" class="flex flex-wrap mt-4 gap-2">
+        <div v-else-if="locations && locations.length > 0" class="flex flex-nowrap mt-4 gap-2 overflow-auto p-1">
             <UCard
                 v-for="location in locations"
                 :key="location.id"
-                class="h-40 w-72"
+                class="h-40 w-72 shrink-0"
             >
                 <template #header>
                     <h3 class="text-xl font-semibold">

@@ -6,6 +6,10 @@ const mapStore = useMapStore()
 
 const style = computed(() => colorMode.value === "dark" ? "/styles/dark.json" : "https://tiles.openfreemap.org/styles/liberty")
 const zoom = 3
+
+onMounted(() => {
+    mapStore.init()
+})
 </script>
 
 <template>
@@ -37,6 +41,14 @@ const zoom = 3
                     />
                 </UTooltip>
             </template>
+            <MglPopup>
+                <h3 class="text-lg">
+                    {{ point.label }}
+                </h3>
+                <p v-if="point.description">
+                    {{ point.description }}
+                </p>
+            </MglPopup>
         </MglMarker>
     </MglMap>
 </template>
