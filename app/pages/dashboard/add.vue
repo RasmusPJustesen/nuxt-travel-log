@@ -3,8 +3,10 @@ import type { FetchError } from "ofetch"
 import type * as z from "zod"
 
 import { InsertLocation } from "~~/server/lib/db/schema/location"
+import { CENTER_EUROPE } from "~~/shared/constants"
 
 const { $csrfFetch } = useNuxtApp()
+const mapStore = useMapStore()
 
 const schema = InsertLocation
 
@@ -16,9 +18,22 @@ const submitted = ref(false)
 const state = reactive<Partial<Schema>>({
     name: "",
     description: "",
-    lat: 0,
-    long: 0,
+    lat: (CENTER_EUROPE as [number, number])[1],
+    long: (CENTER_EUROPE as [number, number])[0],
 })
+
+effect(() => {
+    if (mapStore.addedPoint) {
+        state.lat = mapStore.addedPoint.lat
+        state.long = mapStore.addedPoint.long
+    }
+})
+
+function formatNumber(num?: number) {
+    if (!num)
+        return "0.00000"
+    return num.toFixed(5)
+}
 
 const initialState = JSON.stringify(state)
 
@@ -48,11 +63,26 @@ async function onSubmit() {
     }
 }
 
+onMounted(() => {
+    mapStore.addedPoint = {
+        id: 1,
+        name: "Added Point",
+        description: "",
+        long: (CENTER_EUROPE as [number, number])[0],
+        lat: (CENTER_EUROPE as [number, number])[1],
+    }
+})
+
 onBeforeRouteLeave(() => {
     if (!submitted.value && JSON.stringify(state) !== initialState) {
         // eslint-disable-next-line no-alert
-        return window.confirm("You have unsaved changes. Are you sure you want to leave?")
+        const confirm = window.confirm("You have unsaved changes. Are you sure you want to leave?")
+        if (!confirm) {
+            return false
+        }
     }
+    mapStore.addedPoint = null
+    return true
 })
 </script>
 
@@ -84,29 +114,13 @@ onBeforeRouteLeave(() => {
                 />
             </UFormField>
 
-            <UFormField label="Latitude" name="lat">
-                <UInput
-                    v-model.number="state.lat"
-                    type="number"
-                    step="any"
-                    :min="-90"
-                    :max="90"
-                    class="w-full"
-                    placeholder="e.g. 11.7331006"
-                />
-            </UFormField>
-
-            <UFormField label="Longitude" name="long">
-                <UInput
-                    v-model.number="state.long"
-                    type="number"
-                    step="any"
-                    :min="-180"
-                    :max="180"
-                    class="w-full"
-                    placeholder="e.g. 122.1234567"
-                />
-            </UFormField>
+            <div>
+                <p>Drag the <UIcon name="i-heroicons-map-pin-20-solid" class="text-warning" /> marker to your desired location.</p>
+                <p>Or double click on the map</p>
+                <p class="text-xs text-gray-400">
+                    Current location: {{ formatNumber(state.lat) }}, {{ formatNumber(state.long) }}
+                </p>
+            </div>
 
             <div class="flex justify-end gap-4">
                 <UButton
