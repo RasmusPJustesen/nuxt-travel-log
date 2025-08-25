@@ -24,6 +24,7 @@ export const useMapStore = defineStore("map", () => {
 
             map.map?.fitBounds(bounds, {
                 padding: 60,
+                maxZoom: 10,
             })
         })
 

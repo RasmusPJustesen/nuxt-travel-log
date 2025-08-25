@@ -2,26 +2,20 @@
 import type { NavigationMenuItem } from "@nuxt/ui"
 
 import { USkeleton } from "#components"
+import { isPointSelected } from "~~/server/utils/map-points"
 
 const sidebarStore = useSidebarStore()
 const mapStore = useMapStore()
+const route = useRoute()
 
 const items = computed<NavigationMenuItem[][]>(() => {
     return [
-        [
-            {
-                label: "Locations",
-                icon: "i-lucide-map",
-                to: "/dashboard",
-                exact: true,
-            },
-            {
-                label: "Add locations",
-                icon: "i-lucide-plus",
-                to: "/dashboard/add",
-                exact: true,
-            },
-        ],
+        sidebarStore.sidebarTopItems.map(topItem => ({
+            label: topItem.label,
+            icon: topItem.icon,
+            to: topItem.to,
+            exact: true,
+        })),
         sidebarStore.loading
             ? [
                     {
@@ -37,8 +31,8 @@ const items = computed<NavigationMenuItem[][]>(() => {
                     icon: item.icon,
                     to: item.to,
                     exact: true,
-                    location: item.location,
-                    active: mapStore.selectedPoint?.id === item.location?.id,
+                    mapPoint: item.mapPoint,
+                    active: isPointSelected(item.mapPoint, mapStore.selectedPoint) || (route.fullPath === item.to),
                 })),
         [
             {
@@ -60,10 +54,16 @@ function toggleSideBar() {
 onMounted(() => {
     sideBarCollapsed.value = localStorage.getItem("sideBarCollapsed") === "true"
 })
+
+defineShortcuts({
+    alt_s: () => {
+        toggleSideBar()
+    },
+})
 </script>
 
 <template>
-    <div class="relative dark:bg-neutral-950/70 bg-neutral-200 max-w-[180px]" :class="{ 'min-w-[180px]': !sideBarCollapsed }">
+    <div class="relative dark:bg-neutral-950/70 bg-neutral-200 max-w-[220px]" :class="{ 'min-w-[220px]': !sideBarCollapsed }">
         <UNavigationMenu
             :collapsed="sideBarCollapsed"
             orientation="vertical"
@@ -71,7 +71,7 @@ onMounted(() => {
             :items="items"
             tooltip
             :ui="{
-                root: 'gap-4',
+                root: `gap-4 ${sideBarCollapsed ? 'px-1' : ''}`,
                 list: 'flex flex-col gap-2',
             }"
         >
@@ -81,12 +81,12 @@ onMounted(() => {
             <template #location="{ item }: { item: NavigationMenuItem }">
                 <UButton
                     variant="link"
-                    class="truncate"
+                    class="p-0 truncate"
                     :color="item.active ? 'primary' : 'neutral'"
-                    :label="item.label"
+                    :label="!sideBarCollapsed ? item.label : undefined"
                     :icon="item.icon"
                     :to="item.to"
-                    @mouseenter="mapStore.selectedPoint = item.location"
+                    @mouseenter="mapStore.selectedPoint = item.mapPoint ?? null"
                     @mouseleave="mapStore.selectedPoint = null"
                 />
             </template>
