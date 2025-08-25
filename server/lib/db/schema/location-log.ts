@@ -24,3 +24,5 @@ export const LocationLogRelations = relations(locationLog, ({ one }) => ({
         references: [location.id],
     }),
 }))
+
+export type SelectLocationLog = typeof locationLog.$inferSelect

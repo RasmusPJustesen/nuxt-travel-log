@@ -2,11 +2,11 @@
 import { createMapPointFromLocation, isPointSelected } from "~~/server/utils/map-points"
 
 const locationStore = useLocationStore()
-const { locations, status } = storeToRefs(locationStore)
+const { locations, locationsStatus: status } = storeToRefs(locationStore)
 const mapStore = useMapStore()
 
 onMounted(() => {
-    locationStore.refresh()
+    locationStore.refreshLocations()
 })
 </script>
 
