@@ -6,6 +6,12 @@ const { currentLocation: location, currentLocationStatus: status, currentLocatio
 onMounted(() => {
     locationStore.refreshCurrentLocation()
 })
+
+onBeforeRouteUpdate((to) => {
+    if (to.name === "dashboard-location-slug") {
+        locationStore.refreshCurrentLocation()
+    }
+})
 </script>
 
 <template>

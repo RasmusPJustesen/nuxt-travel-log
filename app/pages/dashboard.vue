@@ -9,6 +9,8 @@ const route = useRoute()
 const sidebarStore = useSidebarStore()
 const locationStore = useLocationStore()
 
+const { currentLocation, currentLocationStatus } = storeToRefs(locationStore)
+
 effect(() => {
     if (LOCATION_PAGES.has(route.name?.toString() ?? "")) {
         sidebarStore.sidebarTopItems = [
@@ -37,28 +39,29 @@ effect(() => {
                 icon: "i-lucide-arrow-left",
                 to: "/dashboard",
             },
-            {
+        ]
+
+        if (currentLocation.value && currentLocationStatus.value !== "pending") {
+            sidebarStore.sidebarTopItems.push({
                 id: "link-dashboard",
-                slug: locationStore.currentLocation?.slug,
-                label: locationStore.currentLocation?.name,
+                slug: currentLocation.value.slug,
+                label: currentLocation.value.name,
                 icon: "i-lucide-map",
-                to: `/dashboard/location/${locationStore.currentLocation?.slug}`,
-            },
-            {
+                to: `/dashboard/location/${route.params.slug}`,
+            }, {
                 id: "link-dashboard-edit",
                 slug: "dashboard-location-slug-edit",
                 label: "Edit Location",
                 icon: "i-lucide-folder-pen",
-                to: `/dashboard/location/${locationStore.currentLocation?.slug}/edit`,
-            },
-            {
+                to: `/dashboard/location/${route.params.slug}/edit`,
+            }, {
                 id: "link-dashboard-add",
                 slug: "dashboard-location-slug-add",
                 label: "Add Log",
                 icon: "i-lucide-plus",
-                to: `/dashboard/location/${locationStore.currentLocation?.slug}/add`,
-            },
-        ]
+                to: `/dashboard/location/${route.params.slug}/add`,
+            })
+        }
     }
 })
 
@@ -92,7 +95,11 @@ onMounted(() => {
                     'flex-col': !EDIT_PAGES.has(route.name?.toString() ?? ''),
                 }"
             >
-                <NuxtPage />
+                <NuxtPage
+                    :class="{
+                        'w-96 shrink-0': EDIT_PAGES.has(route.name?.toString() ?? ''),
+                    }"
+                />
                 <ClientOnly>
                     <div class="flex-1">
                         <AppMap />

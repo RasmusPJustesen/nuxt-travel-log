@@ -9,7 +9,10 @@ async function onSubmit(values: InsertLocation) {
         method: "POST",
         body: values,
     })
-    toast.add({ title: "Success", description: "The form has been submitted.", color: "success" })
+}
+
+function onSubmitComplete() {
+    toast.add({ title: "Success", description: `Location successfully added`, color: "success" })
     navigateTo("/dashboard")
 }
 </script>
@@ -24,6 +27,11 @@ async function onSubmit(values: InsertLocation) {
                 A location is place you have traveled or will travel to. It can be a city, country, state or point of interest. You can add specific times you visited this location after adding it.
             </p>
         </div>
-        <LocationForm :on-submit />
+        <LocationForm
+            submit-icon="i-lucide-plus"
+            submit-label="Add"
+            :on-submit
+            @submit-complete="onSubmitComplete"
+        />
     </div>
 </template>

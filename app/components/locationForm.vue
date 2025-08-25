@@ -8,7 +8,13 @@ import { CENTER_EUROPE } from "~~/shared/constants"
 
 const props = defineProps<{
     initialValues?: InsertLocation | null
+    submitLabel: string
+    submitIcon: string
     onSubmit: (location: InsertLocation) => Promise<any>
+}>()
+
+const emit = defineEmits<{
+    submitComplete: []
 }>()
 
 const mapStore = useMapStore()
@@ -63,6 +69,7 @@ async function onSubmit() {
         submitting.value = true
         await props.onSubmit(state as InsertLocation)
         submitted.value = true
+        emit("submitComplete")
     }
     catch (e) {
         const error = e as FetchError
@@ -152,8 +159,8 @@ onMounted(() => {
                 />
                 <UButton
                     type="submit"
-                    icon="i-lucide-plus"
-                    label="Add"
+                    :icon="props.submitIcon"
+                    :label="props.submitLabel"
                     :disabled="!formIsDirty"
                     :loading="submitting"
                 />
