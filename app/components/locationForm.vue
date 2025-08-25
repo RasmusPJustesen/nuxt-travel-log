@@ -1,0 +1,165 @@
+<script setup lang="ts">
+import type { NominatimResult } from "~~/shared/types"
+import type { FetchError } from "ofetch"
+import type * as z from "zod"
+
+import { InsertLocation } from "~~/server/lib/db/schema/location"
+import { CENTER_EUROPE } from "~~/shared/constants"
+
+const props = defineProps<{
+    initialValues?: InsertLocation | null
+    onSubmit: (location: InsertLocation) => Promise<any>
+}>()
+
+const mapStore = useMapStore()
+
+const submitting = ref(false)
+const submitted = ref(false)
+
+const toast = useToast()
+
+const schema = InsertLocation
+
+type Schema = z.output<typeof schema>
+
+function formatNumber(num?: number) {
+    if (!num)
+        return "0.00000"
+    return num.toFixed(5)
+}
+
+const state = reactive<Partial<Schema>>({
+    name: props.initialValues?.name || "",
+    description: props.initialValues?.description || "",
+    lat: props.initialValues?.lat || (CENTER_EUROPE as [number, number])[1],
+    long: props.initialValues?.long || (CENTER_EUROPE as [number, number])[0],
+})
+
+effect(() => {
+    if (mapStore.addedPoint) {
+        state.lat = mapStore.addedPoint.lat
+        state.long = mapStore.addedPoint.long
+    }
+})
+
+const initialState = JSON.stringify(state)
+
+const formIsDirty = computed(() => JSON.stringify(state) !== initialState)
+
+function searchResultSelected(result: NominatimResult) {
+    state.name = result.display_name
+    mapStore.addedPoint = {
+        id: 1,
+        name: "Added Point",
+        description: "",
+        long: Number(result.lon),
+        lat: Number(result.lat),
+        centerMap: true,
+    }
+}
+
+async function onSubmit() {
+    try {
+        submitting.value = true
+        await props.onSubmit(state as InsertLocation)
+        submitted.value = true
+    }
+    catch (e) {
+        const error = e as FetchError
+        toast.add({
+            title: "Error",
+            description: error.data?.statusMessage || error.statusMessage || "An error occurred while submitting the form.",
+            color: "error",
+        })
+        console.error("Error inserting location:", error.data?.data)
+    }
+    finally {
+        submitting.value = false
+    }
+}
+
+onBeforeRouteLeave(() => {
+    if (!submitted.value && formIsDirty.value) {
+        // eslint-disable-next-line no-alert
+        const confirm = window.confirm("You have unsaved changes. Are you sure you want to leave?")
+        if (!confirm) {
+            return false
+        }
+    }
+    mapStore.addedPoint = null
+    return true
+})
+
+onMounted(() => {
+    mapStore.addedPoint = {
+        id: 1,
+        name: "Added Point",
+        description: "",
+        long: props.initialValues?.long || (CENTER_EUROPE as [number, number])[0],
+        lat: props.initialValues?.lat || (CENTER_EUROPE as [number, number])[1],
+    }
+})
+</script>
+
+<template>
+    <div>
+        <UForm
+            :schema="schema"
+            :state="state"
+            class="space-y-4 mt-4"
+            :disabled="submitting"
+            @submit="onSubmit"
+        >
+            <UFormField label="Name" name="name">
+                <UInput v-model="state.name" class="w-full" />
+            </UFormField>
+
+            <UFormField label="Description" name="description">
+                <UTextarea
+                    v-model="state.description"
+                    class="w-full"
+                />
+            </UFormField>
+
+            <div>
+                <p class="text-xs text-gray-400">
+                    Current coordinates: {{ formatNumber(state.lat) }}, {{ formatNumber(state.long) }}
+                </p>
+                <p class="mt-2">
+                    To set the coordinates:
+                </p>
+                <ul class="list-disc list-inside text-sm space-y-1 my-1">
+                    <li>
+                        Drag the <UIcon name="i-heroicons-map-pin-20-solid" class="text-warning" /> marker to your desired location.
+                    </li>
+                    <li>
+                        Double click on the map.
+                    </li>
+                    <li>
+                        Search for a location below.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex justify-end gap-4">
+                <UButton
+                    type="button"
+                    icon="i-lucide-arrow-left"
+                    label="Cancel"
+                    variant="outline"
+                    :disabled="submitting"
+                    @click="$router.back()"
+                />
+                <UButton
+                    type="submit"
+                    icon="i-lucide-plus"
+                    label="Add"
+                    :disabled="!formIsDirty"
+                    :loading="submitting"
+                />
+            </div>
+        </UForm>
+        <USeparator class="my-6" />
+        <AppPlaceSearch @result-selected="searchResultSelected" />
+    </div>
+</template>

@@ -4,6 +4,15 @@ import { createMapPointFromLocation, isPointSelected } from "~~/server/utils/map
 const locationStore = useLocationStore()
 const { locations, locationsStatus: status } = storeToRefs(locationStore)
 const mapStore = useMapStore()
+const sidebarStore = useSidebarStore()
+
+sidebarStore.sidebarItems?.forEach((item, idx) => {
+    defineShortcuts({
+        [`alt_${idx + 1}`]: () => {
+            item.to && navigateTo(item.to)
+        },
+    })
+})
 
 onMounted(() => {
     locationStore.refreshLocations()

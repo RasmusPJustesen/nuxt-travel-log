@@ -63,6 +63,7 @@
     ],
     "cSpell.words": [
         "compodium",
+        "heroicons",
         "insertable",
         "libsql",
         "lucide",
@@ -73,6 +74,7 @@
     "cSpell.ignoreWords": [
         "indoorequal",
         "maplibregl",
-        "nominatim"
+        "nominatim",
+        "ofetch"
     ]
 }

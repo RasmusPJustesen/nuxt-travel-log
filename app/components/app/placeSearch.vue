@@ -50,7 +50,7 @@ function setLocation(result: NominatimResult) {
 }
 
 defineShortcuts({
-    ctrl_k: () => {
+    alt_k: () => {
         input.value?.inputRef?.focus()
     },
 })
@@ -76,7 +76,7 @@ defineShortcuts({
                         placeholder="Search..."
                     >
                         <template #trailing>
-                            <UKbd value="Ctrl" />
+                            <UKbd value="Alt" />
                             <UKbd value="K" />
                         </template>
                     </UInput>

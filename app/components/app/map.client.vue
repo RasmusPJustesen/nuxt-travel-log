@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { MglEvent } from "@indoorequal/vue-maplibre-gl"
+import type { MapPoint } from "~~/shared/types"
 import type { LngLat } from "maplibre-gl"
 
 import { isPointSelected } from "~~/server/utils/map-points"
@@ -24,6 +25,12 @@ function onDoubleClick(mglEvent: MglEvent<"dblclick">) {
         mapStore.addedPoint.lat = mglEvent.event.lngLat.lat
         mapStore.addedPoint.long = mglEvent.event.lngLat.lng
     }
+}
+
+function goToPoint(point: MapPoint) {
+    if (!point.to)
+        return
+    navigateTo(point.to)
 }
 
 onMounted(() => {
@@ -89,6 +96,7 @@ onMounted(() => {
                         :class="isPointSelected(point, mapStore.selectedPoint) ? 'text-primary' : 'text-secondary'"
                         @mouseenter="mapStore.selectedPoint = point"
                         @mouseleave="mapStore.selectedPoint = null"
+                        @click.ctrl="goToPoint(point)"
                     />
                 </UTooltip>
             </template>
