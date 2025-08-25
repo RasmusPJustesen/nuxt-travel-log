@@ -1,65 +1,85 @@
 <script setup lang="ts">
+import { CURRENT_LOCATION_PAGES, EDIT_PAGES, LOCATION_PAGES } from "~~/shared/constants"
+
 definePageMeta({
     layout: "authenticated",
 })
 const route = useRoute()
+const router = useRouter()
 
 const sidebarStore = useSidebarStore()
 const locationStore = useLocationStore()
 
+const { currentLocation, currentLocationStatus } = storeToRefs(locationStore)
+
 effect(() => {
-    switch (route.name) {
-        case "dashboard":
-            sidebarStore.sidebarTopItems = [
-                {
-                    id: "link-dashboard",
-                    slug: "dashboard",
-                    label: "Locations",
-                    icon: "i-lucide-map",
-                    to: "/dashboard",
-                },
-                {
-                    id: "link-dashboard-add",
-                    slug: "dashboard-add",
-                    label: "Add locations",
-                    icon: "i-lucide-plus",
-                    to: "/dashboard/add",
-                },
-            ]
-            break
-        case "dashboard-location-slug":
-            sidebarStore.sidebarTopItems = [
-                {
-                    id: "link-dashboard",
-                    slug: "dashboard",
-                    label: "Back to locations",
-                    icon: "i-lucide-arrow-left",
-                    to: "/dashboard",
-                },
-                {
-                    id: "link-dashboard",
-                    slug: locationStore.currentLocation?.slug,
-                    label: locationStore.currentLocation?.name,
-                    icon: "i-lucide-map",
-                    to: `/dashboard/location/${locationStore.currentLocation?.slug}`,
-                },
-                {
-                    id: "link-dashboard-edit",
-                    slug: "dashboard-location-slug-edit",
-                    label: "Edit",
-                    icon: "i-lucide-folder-pen",
-                    to: `/dashboard/location/${locationStore.currentLocation?.slug}/edit`,
-                },
-                {
-                    id: "link-dashboard-add",
-                    slug: "dashboard-location-slug-add",
-                    label: "Add Log",
-                    icon: "i-lucide-plus",
-                    to: `/dashboard/location/${locationStore.currentLocation?.slug}/add`,
-                },
-            ]
-            break
+    if (LOCATION_PAGES.has(route.name?.toString() ?? "")) {
+        sidebarStore.sidebarTopItems = [
+            {
+                id: "link-dashboard",
+                slug: "dashboard",
+                label: "Locations",
+                icon: "i-lucide-map",
+                to: "/dashboard",
+            },
+            {
+                id: "link-dashboard-add",
+                slug: "dashboard-add",
+                label: "Add locations",
+                icon: "i-lucide-plus",
+                to: "/dashboard/add",
+            },
+        ]
     }
+    else if (CURRENT_LOCATION_PAGES.has(route.name?.toString() ?? "")) {
+        sidebarStore.sidebarTopItems = [
+            {
+                id: "link-dashboard",
+                slug: "dashboard",
+                label: "Back to locations",
+                icon: "i-lucide-arrow-left",
+                to: "/dashboard",
+            },
+        ]
+
+        if (currentLocation.value && currentLocationStatus.value !== "pending") {
+            sidebarStore.sidebarTopItems.push({
+                id: "link-dashboard",
+                slug: currentLocation.value.slug,
+                label: currentLocation.value.name,
+                icon: "i-lucide-map",
+                to: `/dashboard/location/${route.params.slug}`,
+            }, {
+                id: "link-dashboard-edit",
+                slug: "dashboard-location-slug-edit",
+                label: "Edit Location",
+                icon: "i-lucide-folder-pen",
+                to: `/dashboard/location/${route.params.slug}/edit`,
+            }, {
+                id: "link-dashboard-add",
+                slug: "dashboard-location-slug-add",
+                label: "Add Log",
+                icon: "i-lucide-plus",
+                to: `/dashboard/location/${route.params.slug}/add`,
+            })
+        }
+    }
+})
+
+if (LOCATION_PAGES.has(route.name?.toString() ?? "")) {
+    await locationStore.refreshLocations()
+}
+
+if (CURRENT_LOCATION_PAGES.has(route.name?.toString() ?? "")) {
+    await locationStore.refreshCurrentLocation()
+}
+
+defineShortcuts({
+    alt_a: () => navigateTo("/dashboard/add"),
+    alt_q: () => navigateTo("/dashboard"),
+    alt_e: () => void (0),
+    alt_z: () => router.back(),
+    alt_x: () => router.forward(),
 })
 
 onMounted(() => {
@@ -73,8 +93,17 @@ onMounted(() => {
     <div class="flex-1 flex">
         <AppSideBar class="z-100" />
         <div class="flex-1 overflow-auto">
-            <div class="flex size-full" :class="{ 'flex-col': route.path !== '/dashboard/add' }">
-                <NuxtPage />
+            <div
+                class="flex size-full"
+                :class="{
+                    'flex-col': !EDIT_PAGES.has(route.name?.toString() ?? ''),
+                }"
+            >
+                <NuxtPage
+                    :class="{
+                        'w-96 shrink-0': EDIT_PAGES.has(route.name?.toString() ?? ''),
+                    }"
+                />
                 <ClientOnly>
                     <div class="flex-1">
                         <AppMap />
