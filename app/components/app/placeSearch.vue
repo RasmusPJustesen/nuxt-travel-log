@@ -46,6 +46,7 @@ function setLocation(result: NominatimResult) {
     emit("resultSelected", result)
     searchResults.value = []
     state.query = ""
+    hasSearched.value = false
 }
 
 defineShortcuts({
