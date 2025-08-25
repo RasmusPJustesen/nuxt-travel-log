@@ -15,6 +15,16 @@ function onSubmitComplete() {
     toast.add({ title: "Success", description: `Location successfully added`, color: "success" })
     navigateTo("/dashboard")
 }
+
+const sidebarStore = useSidebarStore()
+
+sidebarStore.sidebarItems?.forEach((item, idx) => {
+    defineShortcuts({
+        [`alt_${idx + 1}`]: () => {
+            item.to && navigateTo(item.to)
+        },
+    })
+})
 </script>
 
 <template>

@@ -5,6 +5,7 @@ definePageMeta({
     layout: "authenticated",
 })
 const route = useRoute()
+const router = useRouter()
 
 const sidebarStore = useSidebarStore()
 const locationStore = useLocationStore()
@@ -76,6 +77,9 @@ if (CURRENT_LOCATION_PAGES.has(route.name?.toString() ?? "")) {
 defineShortcuts({
     alt_a: () => navigateTo("/dashboard/add"),
     alt_q: () => navigateTo("/dashboard"),
+    alt_e: () => void (0),
+    alt_z: () => router.back(),
+    alt_x: () => router.forward(),
 })
 
 onMounted(() => {

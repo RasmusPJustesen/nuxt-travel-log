@@ -17,6 +17,8 @@ const emit = defineEmits<{
     submitComplete: []
 }>()
 
+const descriptionField = useTemplateRef("descriptionField")
+
 const mapStore = useMapStore()
 
 const submitting = ref(false)
@@ -106,6 +108,10 @@ onMounted(() => {
         lat: props.initialValues?.lat || (CENTER_EUROPE as [number, number])[1],
     }
 })
+
+defineShortcuts({
+    alt_enter: () => descriptionField.value?.textareaRef?.focus(),
+})
 </script>
 
 <template>
@@ -123,6 +129,7 @@ onMounted(() => {
 
             <UFormField label="Description" name="description">
                 <UTextarea
+                    ref="descriptionField"
                     v-model="state.description"
                     class="w-full"
                 />

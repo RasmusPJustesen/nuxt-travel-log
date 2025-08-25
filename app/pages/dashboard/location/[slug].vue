@@ -12,6 +12,10 @@ onBeforeRouteUpdate((to) => {
         locationStore.refreshCurrentLocation()
     }
 })
+
+defineShortcuts({
+    alt_e: () => navigateTo(`/dashboard/location/${route.params.slug}/edit`),
+})
 </script>
 
 <template>
