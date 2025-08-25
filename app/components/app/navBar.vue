@@ -21,20 +21,18 @@ const items = ref<NavigationMenuItem[][]>([
 </script>
 
 <template>
-    <UContainer>
-        <UNavigationMenu
-            :items="items"
-            variant="link"
-            class="mb-2"
-        >
-            <template #colorMode>
-                <ClientOnly>
-                    <AppColorModeButton />
-                </ClientOnly>
-            </template>
-            <template #signIn>
-                <AuthButton />
-            </template>
-        </UNavigationMenu>
-    </UContainer>
+    <UNavigationMenu
+        :items="items"
+        variant="link"
+        class="mb-2"
+    >
+        <template #colorMode>
+            <ClientOnly>
+                <AppColorModeButton />
+            </ClientOnly>
+        </template>
+        <template #signIn>
+            <AuthButton />
+        </template>
+    </UNavigationMenu>
 </template>

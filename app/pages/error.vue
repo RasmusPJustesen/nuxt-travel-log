@@ -9,7 +9,7 @@ const error = route.query.error || "An unexpected error occurred."
             variant="subtle"
             color="error"
             title="Oh no!"
-            :description="error"
+            :description="error as string"
             icon="i-lucide-terminal"
             class="mt-4"
         />

@@ -2,6 +2,8 @@
 import type { MglEvent } from "@indoorequal/vue-maplibre-gl"
 import type { LngLat } from "maplibre-gl"
 
+import { isPointSelected } from "~~/server/utils/map-points"
+
 import { CENTER_EUROPE } from "~/../shared/constants"
 
 const colorMode = useColorMode()
@@ -71,6 +73,7 @@ onMounted(() => {
         >
             <template #marker>
                 <UTooltip
+                    :open="isPointSelected(point, mapStore.selectedPoint)"
                     :delay-duration="0"
                     :text="point.name"
                     class="hover:cursor-pointer"
@@ -82,8 +85,8 @@ onMounted(() => {
                 >
                     <UIcon
                         name="i-heroicons-map-pin-20-solid"
-                        :size="mapStore.selectedPoint === point ? 32 : 28"
-                        :class="mapStore.selectedPoint === point ? 'text-primary' : 'text-secondary'"
+                        :size="isPointSelected(point, mapStore.selectedPoint) ? 32 : 28"
+                        :class="isPointSelected(point, mapStore.selectedPoint) ? 'text-primary' : 'text-secondary'"
                         @mouseenter="mapStore.selectedPoint = point"
                         @mouseleave="mapStore.selectedPoint = null"
                     />
@@ -96,6 +99,9 @@ onMounted(() => {
                 <p v-if="point.description">
                     {{ point.description }}
                 </p>
+                <div v-if="point.to" class="flex justify-center items-end mt-4">
+                    <UButton :to="point.to" :label="point.toLabel || 'View'" />
+                </div>
             </MglPopup>
         </MglMarker>
     </MglMap>

@@ -2,9 +2,11 @@
 import type { NavigationMenuItem } from "@nuxt/ui"
 
 import { USkeleton } from "#components"
+import { isPointSelected } from "~~/server/utils/map-points"
 
 const sidebarStore = useSidebarStore()
 const mapStore = useMapStore()
+const route = useRoute()
 
 const items = computed<NavigationMenuItem[][]>(() => {
     return [
@@ -37,8 +39,8 @@ const items = computed<NavigationMenuItem[][]>(() => {
                     icon: item.icon,
                     to: item.to,
                     exact: true,
-                    location: item.location,
-                    active: mapStore.selectedPoint?.id === item.location?.id,
+                    mapPoint: item.mapPoint,
+                    active: isPointSelected(item.mapPoint, mapStore.selectedPoint) || (route.fullPath === item.to),
                 })),
         [
             {
@@ -86,7 +88,7 @@ onMounted(() => {
                     :label="item.label"
                     :icon="item.icon"
                     :to="item.to"
-                    @mouseenter="mapStore.selectedPoint = item.location"
+                    @mouseenter="mapStore.selectedPoint = item.mapPoint ?? null"
                     @mouseleave="mapStore.selectedPoint = null"
                 />
             </template>

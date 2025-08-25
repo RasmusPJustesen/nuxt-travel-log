@@ -12,6 +12,7 @@
         "postinstall": "nuxt prepare",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
+        "typecheck": "nuxi typecheck",
         "prepare": "husky"
     },
     "dependencies": {
@@ -46,7 +47,8 @@
         "drizzle-kit": "^0.31.4",
         "eslint-plugin-format": "^1.0.1",
         "husky": "^9.1.7",
-        "lint-staged": "^16.1.5"
+        "lint-staged": "^16.1.5",
+        "vue-tsc": "^3.0.6"
     },
     "lint-staged": {
         "*": "pnpm lint"

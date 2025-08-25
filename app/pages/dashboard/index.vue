@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { createMapPointFromLocation, isPointSelected } from "~~/server/utils/map-points"
+
 const locationStore = useLocationStore()
 const { locations, status } = storeToRefs(locationStore)
 const mapStore = useMapStore()
@@ -9,7 +11,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="p-4">
+    <div class="p-4 min-h-64">
         <h2 class="text-2xl font-bold">
             Locations
         </h2>
@@ -18,26 +20,32 @@ onMounted(() => {
             <USkeleton class="h-40 w-72 mb-2 shrink-0" />
         </div>
         <div v-else-if="locations && locations.length > 0" class="flex flex-nowrap mt-4 gap-2 overflow-auto p-1 custom-scrollbar">
-            <UCard
+            <NuxtLink
                 v-for="location in locations"
                 :key="location.id"
-                class="h-40 w-72 mb-2 shrink-0 cursor-pointer border-2"
-                :class="{
-                    'border-primary': mapStore.selectedPoint?.id === location.id,
-                    'border-transparent': mapStore.selectedPoint?.id !== location.id,
-                }"
-                @mouseenter="mapStore.selectedPoint = location"
-                @mouseleave="mapStore.selectedPoint = null"
+                :to="{ name: 'dashboard-location-slug', params: { slug: location.slug } }"
             >
-                <template #header>
-                    <h3 class="text-xl font-semibold">
-                        {{ location.name }}
-                    </h3>
-                </template>
-                <p class="text-sm">
-                    {{ location.description }}
-                </p>
-            </UCard>
+                <UCard
+
+                    variant="subtle"
+                    class="h-40 w-72 mb-2 shrink-0 cursor-pointer border-2"
+                    :class="{
+                        'border-primary': isPointSelected(location, mapStore.selectedPoint),
+                        'border-transparent': !isPointSelected(location, mapStore.selectedPoint),
+                    }"
+                    @mouseenter="mapStore.selectedPoint = createMapPointFromLocation(location)"
+                    @mouseleave="mapStore.selectedPoint = null"
+                >
+                    <template #header>
+                        <h3 class="text-xl font-semibold">
+                            {{ location.name }}
+                        </h3>
+                    </template>
+                    <p class="text-sm">
+                        {{ location.description }}
+                    </p>
+                </UCard>
+            </NuxtLink>
         </div>
         <div v-else class="space-y-2 mt-4">
             <p>Add a location to get started</p>
