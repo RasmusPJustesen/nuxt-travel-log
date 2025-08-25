@@ -31,8 +31,8 @@ export const useMapStore = defineStore("map", () => {
             if ((newValue && !oldValue) || newValue?.centerMap) {
                 map.map?.flyTo({
                     center: [newValue.long, newValue.lat],
-                    speed: 0.8,
-                    zoom: 6,
+                    speed: 1,
+                    zoom: newValue.centerMap ? 12 : 6,
                 })
             }
         }, {
