@@ -1,7 +1,56 @@
 <script setup lang="ts">
+import type { DropdownMenuItem } from "@nuxt/ui"
+import type { FetchError } from "ofetch"
+
 const route = useRoute()
 const locationStore = useLocationStore()
 const { currentLocation: location, currentLocationStatus: status, currentLocationError: error } = storeToRefs(locationStore)
+const toast = useToast()
+
+const deleteLocationModal = ref(false)
+const deleting = ref(false)
+
+const dropdownItems = ref<DropdownMenuItem[]>([
+    [{
+        label: "Edit",
+        icon: "i-lucide-folder-pen",
+        onSelect: () => navigateTo(`/dashboard/location/${route.params.slug}/edit`),
+    }],
+    [{
+        label: "Delete",
+        icon: "i-lucide-trash",
+        color: "error",
+        onSelect: () => deleteLocationModal.value = true,
+    }],
+])
+
+async function confirmDelete() {
+    try {
+        deleting.value = true
+        await $fetch(`/api/locations/${route.params.slug}`, {
+            method: "DELETE",
+        })
+        deleteLocationModal.value = false
+        toast.add({
+            title: "Location deleted",
+            description: "The location has been successfully deleted.",
+            color: "success",
+        })
+        navigateTo("/dashboard")
+    }
+    catch (e) {
+        const error = e as FetchError
+        toast.add({
+            title: "Error",
+            description: error.data?.statusMessage || error.statusMessage || "An error occurred while deleting the location.",
+            color: "error",
+        })
+        console.error(error)
+    }
+    finally {
+        deleting.value = false
+    }
+}
 
 onMounted(() => {
     locationStore.refreshCurrentLocation()
@@ -34,9 +83,28 @@ defineShortcuts({
             />
         </div>
         <div v-if="route.name === 'dashboard-location-slug' && location && status !== 'pending'">
-            <h2 class="text-xl">
-                {{ location.name }}
-            </h2>
+            <div class="flex gap-4">
+                <h2 class="text-xl">
+                    {{ location.name }}
+                </h2>
+                <UDropdownMenu
+                    :items="dropdownItems"
+                    :content="{
+                        align: 'start',
+                        side: 'bottom',
+                        sideOffset: 8,
+                    }"
+                    :ui="{
+                        content: 'w-48',
+                    }"
+                >
+                    <UButton
+                        icon="i-lucide-cog"
+                        color="neutral"
+                        variant="subtle"
+                    />
+                </UDropdownMenu>
+            </div>
             <p class="text-sm">
                 {{ location.description }}
             </p>
@@ -50,5 +118,15 @@ defineShortcuts({
         <div v-if="route.name !== 'dashboard-location-slug'">
             <NuxtPage />
         </div>
+        <ConfirmationModal
+            v-model:open="deleteLocationModal"
+            :loading="deleting"
+            title="Are you sure?"
+            description="Deleting this location will also delete all of the associated logs. This action cannot be undone."
+            confirmation-label="Yes, I am sure"
+            cancel-label="Cancel"
+            @close="deleteLocationModal = false"
+            @update="confirmDelete"
+        />
     </div>
 </template>
