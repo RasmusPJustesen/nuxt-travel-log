@@ -30,7 +30,6 @@ const items = ref<DropdownMenuItem[]>([
             :avatar="authStore.user.image ? {
                 src: authStore.user.image,
             } : undefined"
-            color="neutral"
             variant="outline"
         />
     </UDropdownMenu>

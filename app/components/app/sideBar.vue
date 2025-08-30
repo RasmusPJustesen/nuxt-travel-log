@@ -41,6 +41,12 @@ const items = computed<NavigationMenuItem[][]>(() => {
                 to: "/sign-out",
             },
         ],
+        [
+            {
+                label: "Close sidebar",
+                slot: "toggle",
+            },
+        ],
     ]
 })
 
@@ -63,7 +69,7 @@ defineShortcuts({
 </script>
 
 <template>
-    <div class="relative dark:bg-neutral-950/70 bg-neutral-200 max-w-[220px]" :class="{ 'min-w-[220px]': !sideBarCollapsed }">
+    <div class="relative max-w-[220px] dark:bg-elevated/40 bg-muted m-2 pt-2 rounded-lg" :class="{ 'min-w-[220px]': !sideBarCollapsed }">
         <UNavigationMenu
             :collapsed="sideBarCollapsed"
             orientation="vertical"
@@ -90,15 +96,27 @@ defineShortcuts({
                     @mouseleave="mapStore.selectedPoint = null"
                 />
             </template>
+            <template #toggle="{ item }: { item: NavigationMenuItem}">
+                <UButton
+                    :icon="sideBarCollapsed ? 'i-lucide-chevron-right' : 'i-lucide-chevron-left'"
+                    size="xs"
+                    variant="soft"
+                    color="primary"
+                    class="w-full"
+                    :class="{ 'py-2': !sideBarCollapsed }"
+                    :label="!sideBarCollapsed ? item.label : undefined"
+                    @click="toggleSideBar"
+                />
+            </template>
         </UNavigationMenu>
-        <div class="absolute right-0 top-[50%] transform -translate-y-[50%] -translate-x-[-50%]">
+        <!--         <div class="absolute right-0 top-[50%] transform -translate-y-[50%] -translate-x-[-50%]">
             <UButton
                 :icon="sideBarCollapsed ? 'i-lucide-chevron-right' : 'i-lucide-chevron-left'"
                 size="xs"
                 variant="outline"
-                color="neutral"
+                color="primary"
                 @click="toggleSideBar"
             />
-        </div>
+        </div> -->
     </div>
 </template>

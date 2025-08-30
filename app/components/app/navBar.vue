@@ -5,7 +5,6 @@ const items = ref<NavigationMenuItem[][]>([
     [
         {
             label: "Travel Log",
-            icon: "i-lucide-map-pin",
             to: "/",
         },
     ],
@@ -24,6 +23,7 @@ const items = ref<NavigationMenuItem[][]>([
     <UNavigationMenu
         :items="items"
         variant="link"
+        color="neutral"
         class="mb-2"
     >
         <template #colorMode>

@@ -105,7 +105,7 @@ onMounted(() => {
                     }"
                 />
                 <ClientOnly>
-                    <div class="flex-1">
+                    <div class="flex-1 p-2 pl-0">
                         <AppMap />
                     </div>
                     <template #fallback>
