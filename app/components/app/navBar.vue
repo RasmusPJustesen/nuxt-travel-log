@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from "@nuxt/ui"
 
+const authStore = useAuthStore()
+
 const items = ref<NavigationMenuItem[][]>([
     [
         {
@@ -26,7 +28,7 @@ const items = ref<NavigationMenuItem[][]>([
         color="neutral"
         class="mb-2"
     >
-        <template #colorMode>
+        <template v-if="!authStore.loading && !authStore.user" #colorMode>
             <ClientOnly>
                 <AppColorModeButton />
             </ClientOnly>

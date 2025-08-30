@@ -91,7 +91,7 @@ onMounted(() => {
 
 <template>
     <div class="flex-1 flex">
-        <AppSideBar class="z-100" />
+        <AppSideBar class="hidden md:block z-100" />
         <div class="flex-1 overflow-auto">
             <div
                 class="flex size-full"
@@ -105,7 +105,7 @@ onMounted(() => {
                     }"
                 />
                 <ClientOnly>
-                    <div class="flex-1 p-2 pl-0">
+                    <div class="flex-1 p-2 md:pl-0">
                         <AppMap />
                     </div>
                     <template #fallback>
