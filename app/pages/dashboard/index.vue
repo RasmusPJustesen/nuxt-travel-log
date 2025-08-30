@@ -35,9 +35,8 @@ onMounted(() => {
                 :to="{ name: 'dashboard-location-slug', params: { slug: location.slug } }"
             >
                 <UCard
-
                     variant="subtle"
-                    class="h-40 w-72 mb-2 shrink-0 cursor-pointer border-2"
+                    class="h-40 w-72 mb-2 shrink-0 cursor-pointer border-2 dark:bg-elevated/40 bg-muted"
                     :class="{
                         'border-primary': isPointSelected(location, mapStore.selectedPoint),
                         'border-transparent': !isPointSelected(location, mapStore.selectedPoint),

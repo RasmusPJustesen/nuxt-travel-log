@@ -63,7 +63,7 @@ defineShortcuts({
 </script>
 
 <template>
-    <div class="relative dark:bg-neutral-950/70 bg-neutral-200 max-w-[220px]" :class="{ 'min-w-[220px]': !sideBarCollapsed }">
+    <div class="relative max-w-[220px] dark:bg-elevated/40 bg-muted m-2 pt-2 rounded-lg" :class="{ 'min-w-[220px]': !sideBarCollapsed }">
         <UNavigationMenu
             :collapsed="sideBarCollapsed"
             orientation="vertical"
@@ -96,7 +96,7 @@ defineShortcuts({
                 :icon="sideBarCollapsed ? 'i-lucide-chevron-right' : 'i-lucide-chevron-left'"
                 size="xs"
                 variant="outline"
-                color="neutral"
+                color="primary"
                 @click="toggleSideBar"
             />
         </div>
