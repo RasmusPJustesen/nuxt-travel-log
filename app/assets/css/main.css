@@ -138,6 +138,14 @@ html[class="dark"] {
     }
 }
 
+.location-list {
+    @apply flex flex-nowrap mt-4 gap-2 overflow-auto p-1;
+}
+
+.page-content-top {
+    @apply p-4 min-h-72;
+}
+
 .custom-scrollbar {
     scrollbar-width: thin;
     scrollbar-color: theme("colors.neutral.500") transparent;

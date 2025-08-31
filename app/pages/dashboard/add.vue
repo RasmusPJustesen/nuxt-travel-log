@@ -45,6 +45,7 @@ sidebarStore.sidebarItems?.forEach((item, idx) => {
                 submit-icon="i-lucide-plus"
                 submit-label="Add"
                 :on-submit
+                :zoom="10"
                 @submit-complete="onSubmitComplete"
             />
         </div>
@@ -74,6 +75,7 @@ sidebarStore.sidebarItems?.forEach((item, idx) => {
                     submit-icon="i-lucide-plus"
                     submit-label="Add"
                     :on-submit
+                    :zoom="10"
                     @submit-complete="onSubmitComplete"
                 />
             </template>

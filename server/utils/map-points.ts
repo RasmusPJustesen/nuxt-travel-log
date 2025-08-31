@@ -11,6 +11,15 @@ export function createMapPointFromLocation(location: SelectLocation): MapPoint {
     }
 }
 
+export function createMapPointFromLocationLog(locationLog: SelectLocation): MapPoint {
+    return {
+        ...locationLog,
+        to: { name: "dashboard-location-slug-id", params: { id: locationLog.id } },
+        toLabel: "View Log",
+
+    }
+}
+
 export function isPointSelected(item: Pick<MapPoint, "id" | "lat" | "long"> | null | undefined, selectedPoint: MapPoint | null | undefined) {
     if (!item || !selectedPoint)
         return false

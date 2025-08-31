@@ -6,6 +6,7 @@ import { createInsertSchema } from "drizzle-zod"
 
 import type { SelectLocationLog } from "./location-log"
 
+import { DescriptionSchema, LatSchema, LongSchema, NameSchema } from "../../../../shared/zod-schemas"
 import { user } from "./auth"
 import { locationLog } from "./location-log"
 
@@ -28,10 +29,10 @@ export const locationRelations = relations(location, ({ many }) => ({
 }))
 
 export const InsertLocation = createInsertSchema(location, {
-    name: field => field.min(1, "Name is required").max(100, "Name must be at most 100 characters"),
-    description: field => field.max(1000, "Description must be at most 1000 characters"),
-    lat: field => field.min(-90, "Latitude must be at least -90").max(90, "Latitude must be at most 90"),
-    long: field => field.min(-180, "Longitude must be at least -180").max(180, "Longitude must be at most 180"),
+    name: NameSchema,
+    description: DescriptionSchema,
+    lat: LatSchema,
+    long: LongSchema,
 }).omit({
     id: true,
     slug: true,

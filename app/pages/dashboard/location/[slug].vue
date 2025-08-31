@@ -2,6 +2,8 @@
 import type { DropdownMenuItem } from "@nuxt/ui"
 import type { FetchError } from "ofetch"
 
+import { createMapPointFromLocationLog } from "~~/server/utils/map-points"
+
 const route = useRoute()
 const locationStore = useLocationStore()
 const { currentLocation: location, currentLocationStatus: status, currentLocationError: error } = storeToRefs(locationStore)
@@ -68,7 +70,7 @@ defineShortcuts({
 </script>
 
 <template>
-    <div class="min-h-64">
+    <div class="page-content-top">
         <div v-if="status === 'pending'" class="p-4">
             <USkeleton class="h-8 w-72 mb-2" />
         </div>
@@ -112,8 +114,16 @@ defineShortcuts({
                 <UButton
                     icon="i-lucide-plus"
                     label="Add a log to get started."
+                    :to="`/dashboard/location/${location.slug}/add`"
                 />
             </div>
+        </div>
+        <div v-if="route.name === 'dashboard-location-slug' && location?.locationLogs.length" class="location-list custom-scrollbar">
+            <UiLocationCard
+                v-for="log in location.locationLogs"
+                :key="log.id"
+                :map-point="createMapPointFromLocationLog(log)"
+            />
         </div>
         <div v-if="route.name !== 'dashboard-location-slug'">
             <NuxtPage />

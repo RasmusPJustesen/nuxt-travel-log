@@ -32,6 +32,7 @@ function onSubmitComplete() {
             submit-icon="i-lucide-file-up"
             submit-label="Update"
             :on-submit
+            :zoom="12"
             :initial-values="locationStore.currentLocation"
             @submit-complete="onSubmitComplete"
         />
@@ -55,6 +56,7 @@ function onSubmitComplete() {
                     submit-icon="i-lucide-file-up"
                     submit-label="Update"
                     :on-submit
+                    :zoom="12"
                     :initial-values="locationStore.currentLocation"
                     @submit-complete="onSubmitComplete"
                 />
