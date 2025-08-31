@@ -16,6 +16,9 @@ function onSubmitComplete() {
     navigateTo("/dashboard")
 }
 
+const title = "Add Location"
+const description = "A location is place you have traveled or will travel to. It can be a city, country, state or point of interest. You can add specific times you visited this location after adding it."
+
 const sidebarStore = useSidebarStore()
 
 sidebarStore.sidebarItems?.forEach((item, idx) => {
@@ -28,20 +31,52 @@ sidebarStore.sidebarItems?.forEach((item, idx) => {
 </script>
 
 <template>
-    <div class="max-w-md mx-auto p-4">
-        <div>
-            <h1 class="text-lg">
-                Add Location
-            </h1>
-            <p class="text-sm">
-                A location is place you have traveled or will travel to. It can be a city, country, state or point of interest. You can add specific times you visited this location after adding it.
-            </p>
+    <div class="relative">
+        <div class="hidden md:block max-w-md mx-auto p-4">
+            <div>
+                <h1 class="text-lg">
+                    {{ title }}
+                </h1>
+                <p class="text-sm">
+                    {{ description }}
+                </p>
+            </div>
+            <LocationForm
+                submit-icon="i-lucide-plus"
+                submit-label="Add"
+                :on-submit
+                @submit-complete="onSubmitComplete"
+            />
         </div>
-        <LocationForm
-            submit-icon="i-lucide-plus"
-            submit-label="Add"
-            :on-submit
-            @submit-complete="onSubmitComplete"
-        />
+        <USlideover
+            side="left"
+            class="block md:hidden absolute top-4 left-4 z-[99999999]"
+            close-icon="i-lucide-arrow-right"
+            :title
+            :description
+        >
+            <div>
+                <UButton
+                    class="flex items-center rounded-full"
+                    icon="i-lucide-arrow-left"
+                    :label="title"
+                />
+                <UButton
+                    class="flex items-center rounded-full mt-2"
+                    icon="i-lucide-search"
+                    label="Search"
+                    variant="outline"
+                />
+            </div>
+
+            <template #body>
+                <LocationForm
+                    submit-icon="i-lucide-plus"
+                    submit-label="Add"
+                    :on-submit
+                    @submit-complete="onSubmitComplete"
+                />
+            </template>
+        </USlideover>
     </div>
 </template>

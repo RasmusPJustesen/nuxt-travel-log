@@ -101,7 +101,7 @@ onMounted(() => {
             >
                 <NuxtPage
                     :class="{
-                        'w-96 shrink-0': EDIT_PAGES.has(route.name?.toString() ?? ''),
+                        'md:w-96 md:shrink-0': EDIT_PAGES.has(route.name?.toString() ?? ''),
                     }"
                 />
                 <ClientOnly>

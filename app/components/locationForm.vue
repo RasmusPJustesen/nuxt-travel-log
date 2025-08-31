@@ -115,11 +115,11 @@ defineShortcuts({
 </script>
 
 <template>
-    <div>
+    <div class="flex flex-col">
         <UForm
             :schema="schema"
             :state="state"
-            class="space-y-4 mt-4"
+            class="space-y-4 md:mt-4 order-3 md:order-1"
             :disabled="submitting"
             @submit="onSubmit"
         >
@@ -146,7 +146,7 @@ defineShortcuts({
                     <li>
                         Drag the <UIcon name="i-heroicons-map-pin-20-solid" class="text-warning" /> marker to your desired location.
                     </li>
-                    <li>
+                    <li class="hidden md:list-item">
                         Double click on the map.
                     </li>
                     <li>
@@ -173,7 +173,7 @@ defineShortcuts({
                 />
             </div>
         </UForm>
-        <USeparator class="my-6" />
-        <AppPlaceSearch @result-selected="searchResultSelected" />
+        <USeparator class="my-6 order-2" />
+        <AppPlaceSearch class="order-1 md:order-3" @result-selected="searchResultSelected" />
     </div>
 </template>

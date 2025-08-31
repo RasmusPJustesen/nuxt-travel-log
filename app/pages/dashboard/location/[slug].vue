@@ -68,11 +68,11 @@ defineShortcuts({
 </script>
 
 <template>
-    <div class="p-4 min-h-64">
-        <div v-if="status === 'pending'">
+    <div class="min-h-64">
+        <div v-if="status === 'pending'" class="p-4">
             <USkeleton class="h-8 w-72 mb-2" />
         </div>
-        <div v-if="error && status !== 'pending'">
+        <div v-if="error && status !== 'pending'" class="p-4">
             <UAlert
                 variant="subtle"
                 color="error"
@@ -82,7 +82,7 @@ defineShortcuts({
                 class="mt-4"
             />
         </div>
-        <div v-if="route.name === 'dashboard-location-slug' && location && status !== 'pending'">
+        <div v-if="route.name === 'dashboard-location-slug' && location && status !== 'pending'" class="p-4">
             <div class="flex gap-4">
                 <h2 class="text-xl">
                     {{ location.name }}
