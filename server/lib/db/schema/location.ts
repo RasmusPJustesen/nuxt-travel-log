@@ -6,7 +6,7 @@ import { createInsertSchema } from "drizzle-zod"
 
 import type { SelectLocationLog } from "./location-log"
 
-import { DescriptionSchema, LatSchema, LongSchema, NameSchema } from "../../../../shared/zod-schemas"
+import { DescriptionSchema, LatSchema, LongSchema, NameSchema } from "#shared/zod-schemas"
 import { user } from "./auth"
 import { locationLog } from "./location-log"
 
