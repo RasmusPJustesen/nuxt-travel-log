@@ -168,7 +168,7 @@ defineShortcuts({
                 />
             </UFormField>
 
-            <UFormField label="Start  date" name="startDate">
+            <UFormField label="Start date" name="startDate">
                 <UiRangePicker v-model:start="rangePickerStartedAt" v-model:end="rangePickerEndedAt" />
             </UFormField>
 
