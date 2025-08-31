@@ -1,9 +1,10 @@
+import { DescriptionSchema, LatSchema, LongSchema, NameSchema } from "#shared/zod-schemas"
+
 import { relations } from "drizzle-orm"
 import { int, real, sqliteTable, text } from "drizzle-orm/sqlite-core"
 import { createInsertSchema } from "drizzle-zod"
 import z from "zod"
 
-import { DescriptionSchema, LatSchema, LongSchema, NameSchema } from "#shared/zod-schemas"
 import { user } from "./auth"
 import { location } from "./location"
 
