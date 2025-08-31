@@ -76,8 +76,8 @@ defineShortcuts({
                         placeholder="Search..."
                     >
                         <template #trailing>
-                            <UKbd value="Alt" />
-                            <UKbd value="K" />
+                            <UKbd class="hidden md:flex" value="Alt" />
+                            <UKbd class="hidden md:flex" value="K" />
                         </template>
                     </UInput>
 

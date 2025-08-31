@@ -25,12 +25,40 @@ function onSubmitComplete() {
 </script>
 
 <template>
-    <LocationForm
-        v-if="locationStore.currentLocationStatus !== 'pending'"
-        submit-icon="i-lucide-file-up"
-        submit-label="Update"
-        :on-submit
-        :initial-values="locationStore.currentLocation"
-        @submit-complete="onSubmitComplete"
-    />
+    <div class="relative">
+        <LocationForm
+            v-if="locationStore.currentLocationStatus !== 'pending'"
+            class="hidden md:block md:p-4"
+            submit-icon="i-lucide-file-up"
+            submit-label="Update"
+            :on-submit
+            :initial-values="locationStore.currentLocation"
+            @submit-complete="onSubmitComplete"
+        />
+        <USlideover
+            side="left"
+            class="block md:hidden absolute top-4 left-4 z-[99999999]"
+            close-icon="i-lucide-arrow-right"
+            title="Edit Location"
+            description="Edit the details of this location."
+        >
+            <div>
+                <UButton
+                    class="flex items-center rounded-full"
+                    icon="i-lucide-arrow-left"
+                    label="Edit Location"
+                />
+            </div>
+
+            <template #body>
+                <LocationForm
+                    submit-icon="i-lucide-file-up"
+                    submit-label="Update"
+                    :on-submit
+                    :initial-values="locationStore.currentLocation"
+                    @submit-complete="onSubmitComplete"
+                />
+            </template>
+        </USlideover>
+    </div>
 </template>

@@ -3,18 +3,7 @@ withDefaults(defineProps<{ variant?: "link" | "solid" | "outline" | "soft" | "su
     variant: "link",
 })
 
-const colorMode = useColorMode()
-
-const isDark = computed({
-    get() {
-        return colorMode.value === "dark"
-    },
-    set(_isDark) {
-        colorMode.preference = _isDark ? "dark" : "light"
-    },
-})
-
-const colorModeIcon = computed(() => isDark.value ? "lucide:sun" : "lucide:moon")
+const { isDark, colorModeIcon } = useCustomColorMode()
 </script>
 
 <template>

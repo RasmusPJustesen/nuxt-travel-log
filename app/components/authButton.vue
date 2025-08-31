@@ -2,14 +2,24 @@
 import type { DropdownMenuItem } from "@nuxt/ui"
 
 const authStore = useAuthStore()
+const { isDark, colorModeIcon, colorModeLabel } = useCustomColorMode()
 
-const items = ref<DropdownMenuItem[]>([
-    {
+const items = computed<DropdownMenuItem[]>(() => [
+    [
+        {
+            label: colorModeLabel.value,
+            icon: colorModeIcon.value,
+            onSelect: () => isDark.value = !isDark.value,
+        },
+    ],
+    [{
         label: "Sign Out",
         icon: "i-lucide-log-out",
         onSelect: () => navigateTo("/sign-out"),
-    },
+    }],
 ])
+
+const firstName = computed(() => authStore.user?.name.split(" ")[0])
 </script>
 
 <template>
@@ -26,7 +36,15 @@ const items = ref<DropdownMenuItem[]>([
         }"
     >
         <UButton
-            :label="authStore.user.name"
+            class="hidden md:flex"
+            :label="firstName"
+            :avatar="authStore.user.image ? {
+                src: authStore.user.image,
+            } : undefined"
+            variant="outline"
+        />
+        <UButton
+            class="md:hidden"
             :avatar="authStore.user.image ? {
                 src: authStore.user.image,
             } : undefined"
