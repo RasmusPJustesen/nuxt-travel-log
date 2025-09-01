@@ -1,4 +1,4 @@
-import type { MapPoint } from "~~/shared/types"
+import type { MapPoint } from "#shared/types"
 
 export type SidebarItem = {
     id: string

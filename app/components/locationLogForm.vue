@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { NominatimResult } from "~~/shared/types"
+import type { NominatimResult } from "#shared/types"
 import type { FetchError } from "ofetch"
 import type * as z from "zod"
 
 import { CalendarDate } from "@internationalized/date"
+import { CENTER_EUROPE } from "#shared/constants"
 import { InsertLocationLog } from "~~/server/lib/db/schema"
-import { CENTER_EUROPE } from "~~/shared/constants"
 
 const props = defineProps<{
     initialValues?: InsertLocationLog | null

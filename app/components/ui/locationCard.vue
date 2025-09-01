@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MapPoint } from "~~/shared/types"
+import type { MapPoint } from "#shared/types"
 
 import { isPointSelected } from "~~/server/utils/map-points"
 

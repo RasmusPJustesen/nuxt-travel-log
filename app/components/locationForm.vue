@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { NominatimResult } from "~~/shared/types"
+import type { NominatimResult } from "#shared/types"
 import type { FetchError } from "ofetch"
 import type * as z from "zod"
 
+import { CENTER_EUROPE } from "#shared/constants"
 import { InsertLocation } from "~~/server/lib/db/schema/location"
-import { CENTER_EUROPE } from "~~/shared/constants"
 
 const props = defineProps<{
     initialValues?: InsertLocation | null

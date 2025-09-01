@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { MglEvent } from "@indoorequal/vue-maplibre-gl"
-import type { MapPoint } from "~~/shared/types"
+import type { MapPoint } from "#shared/types"
 import type { LngLat } from "maplibre-gl"
 
 import { isPointSelected } from "~~/server/utils/map-points"

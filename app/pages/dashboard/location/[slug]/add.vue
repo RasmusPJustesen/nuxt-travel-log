@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { InsertLocationLog } from "~~/server/lib/db/schema"
 
-import { CENTER_EUROPE } from "~~/shared/constants"
+import { CENTER_EUROPE } from "#shared/constants"
 
 const { $csrfFetch } = useNuxtApp()
 const route = useRoute()

@@ -1,4 +1,4 @@
-import type { MapPoint } from "~~/shared/types"
+import type { MapPoint } from "#shared/types"
 
 import type { SelectLocation } from "../lib/db/schema"
 

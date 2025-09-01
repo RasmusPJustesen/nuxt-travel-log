@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CURRENT_LOCATION_PAGES, EDIT_PAGES, LOCATION_PAGES } from "~~/shared/constants"
+import { CURRENT_LOCATION_PAGES, EDIT_PAGES, LOCATION_PAGES } from "#shared/constants"
 
 definePageMeta({
     layout: "authenticated",
