@@ -59,7 +59,11 @@ export async function findLocation(slug: string, userId: number) {
             eq(location.slug, slug),
         ),
         with: {
-            locationLogs: true,
+            locationLogs: {
+                orderBy(fields, operators) {
+                    return operators.desc(fields.startedAt)
+                },
+            },
         },
     })
 }

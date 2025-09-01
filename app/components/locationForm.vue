@@ -140,7 +140,7 @@ defineShortcuts({
             </UFormField>
 
             <div>
-                <p class="text-xs text-gray-400">
+                <p class="text-xs text-gray-500">
                     Current coordinates: {{ formatNumber(state.lat) }}, {{ formatNumber(state.long) }}
                 </p>
                 <p class="mt-2">

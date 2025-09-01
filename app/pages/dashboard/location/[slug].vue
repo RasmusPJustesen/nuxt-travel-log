@@ -2,6 +2,7 @@
 import type { DropdownMenuItem } from "@nuxt/ui"
 import type { FetchError } from "ofetch"
 
+import formatDate from "#shared/formatDate"
 import { createMapPointFromLocationLog } from "~~/server/utils/map-points"
 
 const route = useRoute()
@@ -86,9 +87,9 @@ defineShortcuts({
         </div>
         <div v-if="route.name === 'dashboard-location-slug' && location && status !== 'pending'" class="p-4">
             <div class="flex gap-4">
-                <h2 class="text-xl">
+                <h1 class="text-4xl font-bold">
                     {{ location.name }}
-                </h2>
+                </h1>
                 <UDropdownMenu
                     :items="dropdownItems"
                     :content="{
@@ -107,7 +108,7 @@ defineShortcuts({
                     />
                 </UDropdownMenu>
             </div>
-            <p class="text-sm">
+            <p>
                 {{ location.description }}
             </p>
             <div v-if="!location.locationLogs.length" class="mt-4">
@@ -123,7 +124,18 @@ defineShortcuts({
                 v-for="log in location.locationLogs"
                 :key="log.id"
                 :map-point="createMapPointFromLocationLog(log)"
-            />
+            >
+                <template #dates>
+                    <p class="text-xs italic text-muted">
+                        <span v-if="log.startedAt !== log.endedAt">
+                            {{ formatDate(log.startedAt) }} / {{ formatDate(log.endedAt) }}
+                        </span>
+                        <span v-else>
+                            {{ formatDate(log.startedAt) }}
+                        </span>
+                    </p>
+                </template>
+            </UiLocationCard>
         </div>
         <div v-if="route.name !== 'dashboard-location-slug'">
             <NuxtPage />
