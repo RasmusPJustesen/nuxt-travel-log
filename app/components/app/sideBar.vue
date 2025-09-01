@@ -39,6 +39,7 @@ const items = computed<NavigationMenuItem[][]>(() => {
                 label: "Sign Out",
                 icon: "i-lucide-log-out",
                 to: "/sign-out",
+                slot: "signout",
             },
         ],
         [
@@ -69,7 +70,7 @@ defineShortcuts({
 </script>
 
 <template>
-    <div class="relative max-w-[220px] dark:bg-elevated/40 bg-muted m-2 pt-2 rounded-lg" :class="{ 'min-w-[220px]': !sideBarCollapsed }">
+    <div class="relative max-w-[220px] bg-highlighted m-2 pt-2 rounded-lg" :class="{ 'min-w-[220px]': !sideBarCollapsed }">
         <UNavigationMenu
             :collapsed="sideBarCollapsed"
             orientation="vertical"
@@ -106,6 +107,16 @@ defineShortcuts({
                     :class="{ 'py-2': !sideBarCollapsed }"
                     :label="!sideBarCollapsed ? item.label : undefined"
                     @click="toggleSideBar"
+                />
+            </template>
+            <template #signout="{ item }: { item: NavigationMenuItem }">
+                <UButton
+                    variant="link"
+                    color="error"
+                    class="p-0 truncate"
+                    :label="!sideBarCollapsed ? item.label : undefined"
+                    :icon="item.icon"
+                    :to="item.to"
                 />
             </template>
         </UNavigationMenu>

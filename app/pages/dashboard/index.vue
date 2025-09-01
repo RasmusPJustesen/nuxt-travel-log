@@ -20,7 +20,7 @@ onMounted(() => {
 
 <template>
     <div class="page-content-top">
-        <h2 class="text-2xl font-bold">
+        <h2 class="text-4xl font-bold">
             Locations
         </h2>
         <div v-if="status === 'pending'" class="location-list custom-scrollbar mb-[10px]">

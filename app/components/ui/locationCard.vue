@@ -16,7 +16,7 @@ const mapStore = useMapStore()
     >
         <UCard
             variant="subtle"
-            class="h-40 w-72 mb-2 shrink-0 cursor-pointer border-2 dark:bg-elevated/40 bg-muted"
+            class="h-40 w-72 mb-2 shrink-0 cursor-pointer border-2 bg-highlighted"
             :class="{
                 'border-primary': isPointSelected(mapPoint, mapStore.selectedPoint),
                 'border-transparent': !isPointSelected(mapPoint, mapStore.selectedPoint),
@@ -25,11 +25,12 @@ const mapStore = useMapStore()
             @mouseleave="mapStore.selectedPoint = null"
         >
             <template #header>
-                <h3 class="text-xl font-semibold">
+                <slot name="dates" />
+                <h3 class="text-2xl font-semibold truncate">
                     {{ mapPoint.name }}
                 </h3>
             </template>
-            <p class="text-sm">
+            <p>
                 {{ mapPoint.description }}
             </p>
         </UCard>

@@ -34,10 +34,10 @@ sidebarStore.sidebarItems?.forEach((item, idx) => {
     <div class="relative">
         <div class="hidden md:block max-w-md mx-auto p-4">
             <div>
-                <h1 class="text-lg">
+                <h1 class="text-4xl font-bold">
                     {{ title }}
                 </h1>
-                <p class="text-sm">
+                <p>
                     {{ description }}
                 </p>
             </div>

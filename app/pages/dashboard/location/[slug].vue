@@ -123,7 +123,13 @@ defineShortcuts({
                 v-for="log in location.locationLogs"
                 :key="log.id"
                 :map-point="createMapPointFromLocationLog(log)"
-            />
+            >
+                <template #dates>
+                    <span class="text-xs italic text-muted-foreground">
+                        {{ log.startedAt }} - {{ log.endedAt }}
+                    </span>
+                </template>
+            </UiLocationCard>
         </div>
         <div v-if="route.name !== 'dashboard-location-slug'">
             <NuxtPage />

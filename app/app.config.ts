@@ -70,7 +70,7 @@ export default defineAppConfig({
                 variant: {
                     outline: "text-highlighted bg-default ring ring-inset ring-accented",
                     soft: "text-highlighted bg-elevated/50 hover:bg-elevated focus:bg-elevated disabled:bg-elevated/50",
-                    subtle: "text-highlighted dark:bg-elevated/40 bg-muted ring ring-inset ring-accented",
+                    subtle: "text-highlighted bg-highlighted ring ring-inset ring-accented",
                     ghost: "text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent",
                     none: "text-highlighted bg-transparent",
                 },
@@ -268,7 +268,7 @@ export default defineAppConfig({
                 variant: {
                     outline: "text-highlighted bg-default ring ring-inset ring-accented",
                     soft: "text-highlighted bg-elevated/50 hover:bg-elevated focus:bg-elevated disabled:bg-elevated/50",
-                    subtle: "text-highlighted dark:bg-elevated/40 bg-muted ring ring-inset ring-accented",
+                    subtle: "text-highlighted bg-highlighted ring ring-inset ring-accented",
                     ghost: "text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent",
                     none: "text-highlighted bg-transparent",
                 },
@@ -543,7 +543,7 @@ export default defineAppConfig({
                 {
                     color: "neutral",
                     variant: "subtle",
-                    class: "ring ring-inset ring-accented text-default dark:bg-elevated/40 bg-muted hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-inverted",
+                    class: "ring ring-inset ring-accented text-default bg-highlighted hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-inverted",
                 },
                 {
                     color: "neutral",
@@ -599,6 +599,269 @@ export default defineAppConfig({
             defaultVariants: {
                 color: "primary",
                 variant: "solid",
+                size: "md",
+            },
+        },
+        separator: {
+            slots: {
+                root: "flex items-center align-center text-center",
+                border: "",
+                container: "font-medium text-default flex",
+                icon: "shrink-0 size-5",
+                avatar: "shrink-0",
+                avatarSize: "2xs",
+                label: "text-sm",
+            },
+            variants: {
+                color: {
+                    primary: {
+                        border: "border-primary",
+                    },
+                    secondary: {
+                        border: "border-secondary",
+                    },
+                    success: {
+                        border: "border-success",
+                    },
+                    info: {
+                        border: "border-info",
+                    },
+                    warning: {
+                        border: "border-warning",
+                    },
+                    error: {
+                        border: "border-error",
+                    },
+                    neutral: {
+                        border: "border-accented",
+                    },
+                },
+                orientation: {
+                    horizontal: {
+                        root: "w-full flex-row",
+                        border: "w-full",
+                        container: "mx-3 whitespace-nowrap",
+                    },
+                    vertical: {
+                        root: "h-full flex-col",
+                        border: "h-full",
+                        container: "my-2",
+                    },
+                },
+                size: {
+                    xs: "",
+                    sm: "",
+                    md: "",
+                    lg: "",
+                    xl: "",
+                },
+                type: {
+                    solid: {
+                        border: "border-solid",
+                    },
+                    dashed: {
+                        border: "border-dashed",
+                    },
+                    dotted: {
+                        border: "border-dotted",
+                    },
+                },
+            },
+            compoundVariants: [
+                {
+                    orientation: "horizontal",
+                    size: "xs",
+                    class: {
+                        border: "border-t",
+                    },
+                },
+                {
+                    orientation: "horizontal",
+                    size: "sm",
+                    class: {
+                        border: "border-t-[2px]",
+                    },
+                },
+                {
+                    orientation: "horizontal",
+                    size: "md",
+                    class: {
+                        border: "border-t-[3px]",
+                    },
+                },
+                {
+                    orientation: "horizontal",
+                    size: "lg",
+                    class: {
+                        border: "border-t-[4px]",
+                    },
+                },
+                {
+                    orientation: "horizontal",
+                    size: "xl",
+                    class: {
+                        border: "border-t-[5px]",
+                    },
+                },
+                {
+                    orientation: "vertical",
+                    size: "xs",
+                    class: {
+                        border: "border-s",
+                    },
+                },
+                {
+                    orientation: "vertical",
+                    size: "sm",
+                    class: {
+                        border: "border-s-[2px]",
+                    },
+                },
+                {
+                    orientation: "vertical",
+                    size: "md",
+                    class: {
+                        border: "border-s-[3px]",
+                    },
+                },
+                {
+                    orientation: "vertical",
+                    size: "lg",
+                    class: {
+                        border: "border-s-[4px]",
+                    },
+                },
+                {
+                    orientation: "vertical",
+                    size: "xl",
+                    class: {
+                        border: "border-s-[5px]",
+                    },
+                },
+            ],
+            defaultVariants: {
+                color: "neutral",
+                size: "xs",
+                type: "solid",
+            },
+        },
+        dropdownMenu: {
+            slots: {
+                content: "min-w-32 bg-highlighted shadow-lg rounded-md ring ring-default overflow-hidden data-[state=open]:animate-[scale-in_100ms_ease-out] data-[state=closed]:animate-[scale-out_100ms_ease-in] origin-(--reka-dropdown-menu-content-transform-origin) flex flex-col",
+                viewport: "relative divide-y divide-default scroll-py-1 overflow-y-auto flex-1",
+                arrow: "fill-default",
+                group: "p-1 isolate",
+                label: "w-full flex items-center font-semibold text-highlighted",
+                separator: "-mx-1 my-1 h-px bg-border",
+                item: "group relative w-full flex items-center select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75",
+                itemLeadingIcon: "shrink-0",
+                itemLeadingAvatar: "shrink-0",
+                itemLeadingAvatarSize: "",
+                itemTrailing: "ms-auto inline-flex gap-1.5 items-center",
+                itemTrailingIcon: "shrink-0",
+                itemTrailingKbds: "hidden lg:inline-flex items-center shrink-0",
+                itemTrailingKbdsSize: "",
+                itemLabel: "truncate",
+                itemLabelExternalIcon: "inline-block size-3 align-top text-dimmed",
+            },
+            variants: {
+                color: {
+                    primary: "",
+                    secondary: "",
+                    success: "",
+                    info: "",
+                    warning: "",
+                    error: "",
+                    neutral: "",
+                },
+                active: {
+                    true: {
+                        item: "text-highlighted before:bg-elevated",
+                        itemLeadingIcon: "text-default",
+                    },
+                    false: {
+                        item: [
+                            "text-default data-highlighted:text-highlighted data-[state=open]:text-highlighted data-highlighted:before:bg-elevated/50 data-[state=open]:before:bg-elevated/50",
+                            "transition-colors before:transition-colors",
+                        ],
+                        itemLeadingIcon: [
+                            "text-dimmed group-data-highlighted:text-default group-data-[state=open]:text-default",
+                            "transition-colors",
+                        ],
+                    },
+                },
+                loading: {
+                    true: {
+                        itemLeadingIcon: "animate-spin",
+                    },
+                },
+                size: {
+                    xs: {
+                        label: "p-1 text-xs gap-1",
+                        item: "p-1 text-xs gap-1",
+                        itemLeadingIcon: "size-4",
+                        itemLeadingAvatarSize: "3xs",
+                        itemTrailingIcon: "size-4",
+                        itemTrailingKbds: "gap-0.5",
+                        itemTrailingKbdsSize: "sm",
+                    },
+                    sm: {
+                        label: "p-1.5 text-xs gap-1.5",
+                        item: "p-1.5 text-xs gap-1.5",
+                        itemLeadingIcon: "size-4",
+                        itemLeadingAvatarSize: "3xs",
+                        itemTrailingIcon: "size-4",
+                        itemTrailingKbds: "gap-0.5",
+                        itemTrailingKbdsSize: "sm",
+                    },
+                    md: {
+                        label: "p-1.5 text-sm gap-1.5",
+                        item: "p-1.5 text-sm gap-1.5",
+                        itemLeadingIcon: "size-5",
+                        itemLeadingAvatarSize: "2xs",
+                        itemTrailingIcon: "size-5",
+                        itemTrailingKbds: "gap-0.5",
+                        itemTrailingKbdsSize: "md",
+                    },
+                    lg: {
+                        label: "p-2 text-sm gap-2",
+                        item: "p-2 text-sm gap-2",
+                        itemLeadingIcon: "size-5",
+                        itemLeadingAvatarSize: "2xs",
+                        itemTrailingIcon: "size-5",
+                        itemTrailingKbds: "gap-1",
+                        itemTrailingKbdsSize: "md",
+                    },
+                    xl: {
+                        label: "p-2 text-base gap-2",
+                        item: "p-2 text-base gap-2",
+                        itemLeadingIcon: "size-6",
+                        itemLeadingAvatarSize: "xs",
+                        itemTrailingIcon: "size-6",
+                        itemTrailingKbds: "gap-1",
+                        itemTrailingKbdsSize: "lg",
+                    },
+                },
+            },
+            compoundVariants: [
+                {
+                    color: "primary",
+                    active: false,
+                    class: {
+                        item: "text-primary data-highlighted:text-primary data-highlighted:before:bg-primary/10 data-[state=open]:before:bg-primary/10",
+                        itemLeadingIcon: "text-primary/75 group-data-highlighted:text-primary group-data-[state=open]:text-primary",
+                    },
+                },
+                {
+                    color: "primary",
+                    active: true,
+                    class: {
+                        item: "text-primary before:bg-primary/10",
+                        itemLeadingIcon: "text-primary",
+                    },
+                },
+            ],
+            defaultVariants: {
                 size: "md",
             },
         },
