@@ -86,9 +86,9 @@ defineShortcuts({
         </div>
         <div v-if="route.name === 'dashboard-location-slug' && location && status !== 'pending'" class="p-4">
             <div class="flex gap-4">
-                <h2 class="text-xl">
+                <h1 class="text-4xl font-bold">
                     {{ location.name }}
-                </h2>
+                </h1>
                 <UDropdownMenu
                     :items="dropdownItems"
                     :content="{
@@ -107,7 +107,7 @@ defineShortcuts({
                     />
                 </UDropdownMenu>
             </div>
-            <p class="text-sm">
+            <p>
                 {{ location.description }}
             </p>
             <div v-if="!location.locationLogs.length" class="mt-4">
