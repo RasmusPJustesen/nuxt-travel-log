@@ -36,6 +36,7 @@ export default defineNuxtConfig({
             "../shared/types",
             "../shared/utils",
             "../shared/constants",
+            "../shared/zod-schemas",
         ],
     },
 })

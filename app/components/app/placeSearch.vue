@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NominatimResult } from "~~/shared/types"
+import type { NominatimResult } from "#shared/types"
 
 import z from "zod"
 

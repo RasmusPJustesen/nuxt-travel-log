@@ -1,15 +1,16 @@
 <script setup lang="ts">
-import type { NominatimResult } from "~~/shared/types"
+import type { NominatimResult } from "#shared/types"
 import type { FetchError } from "ofetch"
 import type * as z from "zod"
 
+import { CENTER_EUROPE } from "#shared/constants"
 import { InsertLocation } from "~~/server/lib/db/schema/location"
-import { CENTER_EUROPE } from "~~/shared/constants"
 
 const props = defineProps<{
     initialValues?: InsertLocation | null
     submitLabel: string
     submitIcon: string
+    zoom: number
     onSubmit: (location: InsertLocation) => Promise<any>
 }>()
 
@@ -55,7 +56,9 @@ const initialState = JSON.stringify(state)
 const formIsDirty = computed(() => JSON.stringify(state) !== initialState)
 
 function searchResultSelected(result: NominatimResult) {
-    state.name = result.display_name
+    if (!state.name) {
+        state.name = result.display_name
+    }
     mapStore.addedPoint = {
         id: 1,
         name: "Added Point",
@@ -106,6 +109,7 @@ onMounted(() => {
         description: "",
         long: props.initialValues?.long || (CENTER_EUROPE as [number, number])[0],
         lat: props.initialValues?.lat || (CENTER_EUROPE as [number, number])[1],
+        zoom: props.zoom || 6,
     }
 })
 

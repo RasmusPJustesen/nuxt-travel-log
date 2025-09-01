@@ -35,21 +35,20 @@ const firstName = computed(() => authStore.user?.name.split(" ")[0])
             content: 'w-48',
         }"
     >
-        <UButton
-            class="hidden md:flex"
-            :label="firstName"
-            :avatar="authStore.user.image ? {
-                src: authStore.user.image,
-            } : undefined"
-            variant="outline"
-        />
-        <UButton
-            class="md:hidden"
-            :avatar="authStore.user.image ? {
-                src: authStore.user.image,
-            } : undefined"
-            variant="outline"
-        />
+        <div class="flex">
+            <UAvatar
+                v-if="authStore.user?.image"
+                :src="authStore.user.image"
+                :alt="firstName"
+                class="block md:hidden"
+            />
+            <UButton
+                class="hidden md:flex"
+                :label="firstName"
+                icon="i-lucide-user"
+                variant="outline"
+            />
+        </div>
     </UDropdownMenu>
     <UButton
         v-else

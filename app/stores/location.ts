@@ -1,8 +1,8 @@
+import type { MapPoint } from "#shared/types"
 import type { SelectLocationWithLogs } from "~~/server/lib/db/schema"
-import type { MapPoint } from "~~/shared/types"
 
+import { CURRENT_LOCATION_PAGES, LOCATION_PAGES } from "#shared/constants"
 import { createMapPointFromLocation } from "~~/server/utils/map-points"
-import { CURRENT_LOCATION_PAGES, LOCATION_PAGES } from "~~/shared/constants"
 
 export const useLocationStore = defineStore("location", () => {
     const route = useRoute()
