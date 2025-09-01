@@ -2,6 +2,7 @@
 import type { DropdownMenuItem } from "@nuxt/ui"
 import type { FetchError } from "ofetch"
 
+import formatDate from "#shared/formatDate"
 import { createMapPointFromLocationLog } from "~~/server/utils/map-points"
 
 const route = useRoute()
@@ -125,9 +126,14 @@ defineShortcuts({
                 :map-point="createMapPointFromLocationLog(log)"
             >
                 <template #dates>
-                    <span class="text-xs italic text-muted-foreground">
-                        {{ log.startedAt }} - {{ log.endedAt }}
-                    </span>
+                    <p class="text-xs italic text-muted">
+                        <span v-if="log.startedAt !== log.endedAt">
+                            {{ formatDate(log.startedAt) }} / {{ formatDate(log.endedAt) }}
+                        </span>
+                        <span v-else>
+                            {{ formatDate(log.startedAt) }}
+                        </span>
+                    </p>
                 </template>
             </UiLocationCard>
         </div>

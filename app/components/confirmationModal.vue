@@ -18,9 +18,18 @@ const open = defineModel<boolean>("open")
         v-model:open="open"
         :title="title"
     >
+        <template #title>
+            <h1 class="text-4xl font-bold">
+                {{ title }}
+            </h1>
+        </template>
         <template #description>
-            <p>Deleting this location will also delete all of the associated logs.</p>
-            <p>This action cannot be undone.</p>
+            <p class="text-base">
+                Deleting this location will also delete all of the associated logs.
+            </p>
+            <p class="text-base">
+                This action cannot be undone.
+            </p>
         </template>
         <template #footer>
             <div class="flex justify-between w-full">

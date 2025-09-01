@@ -138,12 +138,14 @@ html[class="dark"] {
         @apply border-l-gray-800;
     }
 
-    .bg-highlighted {
+    .bg-highlighted,
+    .bg-default {
         @apply bg-[#132031];
     }
 }
 
-.bg-highlighted {
+.bg-highlighted,
+.bg-default {
     @apply bg-[#f5f3ef];
 }
 
@@ -153,9 +155,6 @@ h3,
 h4,
 h5 {
     font-family: "Caveat", cursive;
-    font-optical-sizing: auto;
-    font-weight: 700;
-    font-style: normal;
 }
 
 h6,
@@ -165,9 +164,6 @@ button,
 a,
 li {
     font-family: "Nunito", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 500;
-    font-style: normal;
 }
 
 .maplibregl-map {
