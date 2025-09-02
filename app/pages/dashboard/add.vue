@@ -66,7 +66,6 @@ sidebarStore.sidebarItems?.forEach((item, idx) => {
                     class="flex items-center rounded-full mt-2"
                     icon="i-lucide-search"
                     label="Search"
-                    variant="outline"
                 />
             </div>
 

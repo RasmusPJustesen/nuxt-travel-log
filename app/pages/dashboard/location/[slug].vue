@@ -71,7 +71,7 @@ defineShortcuts({
 </script>
 
 <template>
-    <div class="page-content-top">
+    <div class="md:page-content-top">
         <div v-if="status === 'pending'" class="p-4">
             <USkeleton class="h-8 w-72 mb-2" />
         </div>
@@ -86,8 +86,8 @@ defineShortcuts({
             />
         </div>
         <div v-if="route.name === 'dashboard-location-slug' && location && status !== 'pending'" class="p-4">
-            <div class="flex gap-4">
-                <h1 class="text-4xl font-bold">
+            <div class="flex justify-between md:justify-start gap-4">
+                <h1 class="text-xl md:text-4xl font-bold">
                     {{ location.name }}
                 </h1>
                 <UDropdownMenu

@@ -197,7 +197,7 @@ defineShortcuts({
                     type="button"
                     icon="i-lucide-arrow-left"
                     label="Cancel"
-                    variant="outline"
+                    variant="subtle"
                     :disabled="submitting"
                     @click="$router.back()"
                 />

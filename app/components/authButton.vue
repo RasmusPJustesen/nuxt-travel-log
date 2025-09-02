@@ -46,7 +46,7 @@ const firstName = computed(() => authStore.user?.name.split(" ")[0])
                 class="hidden md:flex"
                 :label="firstName"
                 icon="i-lucide-user"
-                variant="outline"
+                variant="subtle"
             />
         </div>
     </UDropdownMenu>

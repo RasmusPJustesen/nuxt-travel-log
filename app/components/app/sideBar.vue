@@ -120,14 +120,5 @@ defineShortcuts({
                 />
             </template>
         </UNavigationMenu>
-        <!--         <div class="absolute right-0 top-[50%] transform -translate-y-[50%] -translate-x-[-50%]">
-            <UButton
-                :icon="sideBarCollapsed ? 'i-lucide-chevron-right' : 'i-lucide-chevron-left'"
-                size="xs"
-                variant="outline"
-                color="primary"
-                @click="toggleSideBar"
-            />
-        </div> -->
     </div>
 </template>

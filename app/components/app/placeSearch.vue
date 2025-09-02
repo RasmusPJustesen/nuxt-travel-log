@@ -112,8 +112,8 @@ defineShortcuts({
                 </p>
                 <div class="flex justify-end">
                     <UButton
-                        variant="outline"
-                        color="warning"
+                        variant="subtle"
+                        color="secondary"
                         class="mt-1"
                         size="xs"
                         icon="i-lucide-map-pin"
