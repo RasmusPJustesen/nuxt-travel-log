@@ -63,5 +63,35 @@ sidebarStore.sidebarItems?.forEach((item, idx) => {
                 @submit-complete="onSubmitComplete"
             />
         </div>
+        <USlideover
+            side="left"
+            class="block md:hidden absolute top-4 left-4 z-[99999999]"
+            close-icon="i-lucide-arrow-right"
+            :title
+            :description
+        >
+            <div>
+                <UButton
+                    class="flex items-center rounded-full"
+                    icon="i-lucide-arrow-left"
+                    :label="title"
+                />
+                <UButton
+                    class="flex items-center rounded-full mt-2"
+                    icon="i-lucide-search"
+                    label="Search"
+                />
+            </div>
+
+            <template #body>
+                <LocationLogForm
+                    submit-icon="i-lucide-plus"
+                    submit-label="Add"
+                    :on-submit
+                    :zoom="10"
+                    @submit-complete="onSubmitComplete"
+                />
+            </template>
+        </USlideover>
     </div>
 </template>

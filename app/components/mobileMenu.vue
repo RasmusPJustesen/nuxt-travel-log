@@ -40,7 +40,7 @@ const middleItems = computed(() => sidebarStore.sidebarItems)
                     :label="middleItem.label"
                     :to="middleItem.to"
                     class="justify-center"
-                    variant="outline"
+                    variant="subtle"
                     @click="open = false"
                 />
             </div>
