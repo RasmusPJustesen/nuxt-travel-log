@@ -48,19 +48,19 @@ effect(() => {
                 slug: currentLocation.value.slug,
                 label: currentLocation.value.name,
                 icon: "i-lucide-map",
-                to: `/dashboard/location/${route.params.slug}`,
+                to: { name: "dashboard-location-slug", params: { slug: route.params.slug } },
             }, {
                 id: "link-dashboard-edit",
                 slug: "dashboard-location-slug-edit",
                 label: "Edit Location",
                 icon: "i-lucide-folder-pen",
-                to: `/dashboard/location/${route.params.slug}/edit`,
+                to: { name: "dashboard-location-slug-edit", params: { slug: route.params.slug } },
             }, {
                 id: "link-dashboard-add",
                 slug: "dashboard-location-slug-add",
                 label: "Add Log",
                 icon: "i-lucide-plus",
-                to: `/dashboard/location/${route.params.slug}/add`,
+                to: { name: "dashboard-location-slug-add", params: { slug: route.params.slug } },
             })
         }
     }

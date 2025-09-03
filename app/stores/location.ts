@@ -2,7 +2,7 @@ import type { MapPoint } from "#shared/types"
 import type { SelectLocationWithLogs } from "~~/server/lib/db/schema"
 
 import { CURRENT_LOCATION_PAGES, LOCATION_PAGES } from "#shared/constants"
-import { createMapPointFromLocation } from "~~/server/utils/map-points"
+import { createMapPointFromLocation, createMapPointFromLocationLog } from "~~/server/utils/map-points"
 
 export const useLocationStore = defineStore("location", () => {
     const route = useRoute()
@@ -30,10 +30,9 @@ export const useLocationStore = defineStore("location", () => {
                 const mapPoint = createMapPointFromLocation(location)
                 sidebarItems.push({
                     id: `location-${location.id}`,
-                    slug: location.slug,
                     label: location.name,
                     icon: "i-lucide-map-pin",
-                    to: `/dashboard/location/${location.slug}`,
+                    to: { name: "dashboard-location-slug", params: { slug: location.slug } },
                     mapPoint,
                 })
                 mapPoints.push(mapPoint)
@@ -44,10 +43,34 @@ export const useLocationStore = defineStore("location", () => {
             mapStore.mapPoints = mapPoints
         }
         else if (currentLocation.value && CURRENT_LOCATION_PAGES.has(route.name?.toString() || "")) {
-            sidebarStore.sidebarItems = []
-            mapStore.mapPoints = [currentLocation.value]
+            const mapPoints: MapPoint[] = []
+            const sidebarItems: SidebarItem[] = []
+
+            currentLocation.value.locationLogs.forEach((log) => {
+                const mapPoint = createMapPointFromLocationLog(log)
+                sidebarItems.push({
+                    id: `location-log-${log.id}`,
+                    label: log.name,
+                    icon: "i-lucide-map-pin",
+                    to: { name: "dashboard-location-slug-id", params: { id: log.id } },
+                    mapPoint,
+                })
+                mapPoints.push(mapPoint)
+            })
+
+            sidebarStore.sidebarItems = sidebarItems
+            if (mapPoints.length) {
+                mapStore.mapPoints = mapPoints
+            }
+            else {
+                mapStore.mapPoints = [currentLocation.value]
+            }
         }
-        sidebarStore.loading = locationsStatus.value === "pending"
+        sidebarStore.loading = locationsStatus.value === "pending" || currentLocationStatus.value === "pending"
+
+        if (sidebarStore.loading) {
+            mapStore.mapPoints = []
+        }
     })
 
     return {
