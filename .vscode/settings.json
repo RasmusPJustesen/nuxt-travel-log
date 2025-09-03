@@ -65,10 +65,12 @@
         "compodium",
         "heroicons",
         "insertable",
+        "Kbds",
         "libsql",
         "lucide",
         "maplibre",
         "nuxi",
+        "reka",
         "Stundr",
         "TURSO"
     ],

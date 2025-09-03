@@ -8,6 +8,8 @@ const sidebarStore = useSidebarStore()
 const mapStore = useMapStore()
 const route = useRoute()
 
+const sideBarCollapsed = ref(false)
+
 const items = computed<NavigationMenuItem[][]>(() => {
     return [
         sidebarStore.sidebarTopItems.map(topItem => ({
@@ -44,14 +46,12 @@ const items = computed<NavigationMenuItem[][]>(() => {
         ],
         [
             {
-                label: "Close sidebar",
+                label: !sideBarCollapsed.value ? "Close sidebar" : "Open sidebar",
                 slot: "toggle",
             },
         ],
     ]
 })
-
-const sideBarCollapsed = ref(false)
 
 function toggleSideBar() {
     sideBarCollapsed.value = !sideBarCollapsed.value
