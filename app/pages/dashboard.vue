@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CURRENT_LOCATION_PAGES, EDIT_PAGES, LOCATION_PAGES } from "#shared/constants"
+import { CURRENT_LOCATION_LOG_PAGES, CURRENT_LOCATION_PAGES, EDIT_PAGES, LOCATION_PAGES } from "#shared/constants"
 
 definePageMeta({
     layout: "authenticated",
@@ -72,6 +72,10 @@ if (LOCATION_PAGES.has(route.name?.toString() ?? "")) {
 
 if (CURRENT_LOCATION_PAGES.has(route.name?.toString() ?? "")) {
     await locationStore.refreshCurrentLocation()
+}
+
+if (CURRENT_LOCATION_LOG_PAGES.has(route.name?.toString() ?? "")) {
+    await locationStore.refreshCurrentLocationLog()
 }
 
 defineShortcuts({
