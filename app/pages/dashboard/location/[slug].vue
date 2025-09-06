@@ -10,6 +10,8 @@ const locationStore = useLocationStore()
 const { currentLocation: location, currentLocationStatus: status, currentLocationError: error } = storeToRefs(locationStore)
 const toast = useToast()
 
+const loading = computed(() => status.value === "pending")
+
 const deleteLocationModal = ref(false)
 const deleting = ref(false)
 
@@ -72,10 +74,10 @@ defineShortcuts({
 
 <template>
     <div class="md:page-content-top">
-        <div v-if="status === 'pending'" class="p-4">
+        <div v-if="loading" class="p-4">
             <USkeleton class="h-8 w-72 mb-2" />
         </div>
-        <div v-if="error && status !== 'pending'" class="p-4">
+        <div v-if="error && !loading" class="p-4">
             <UAlert
                 variant="subtle"
                 color="error"
@@ -85,7 +87,7 @@ defineShortcuts({
                 class="mt-4"
             />
         </div>
-        <div v-if="route.name === 'dashboard-location-slug' && location && status !== 'pending'" class="p-4">
+        <div v-if="route.name === 'dashboard-location-slug' && location && !loading" class="p-4">
             <div class="flex justify-between md:justify-start gap-4">
                 <h1 class="text-xl md:text-4xl font-bold">
                     {{ location.name }}
@@ -119,7 +121,7 @@ defineShortcuts({
                 />
             </div>
         </div>
-        <div v-if="route.name === 'dashboard-location-slug' && location?.locationLogs.length" class="location-list custom-scrollbar">
+        <div v-if="route.name === 'dashboard-location-slug' && !loading && location?.locationLogs.length" class="location-list custom-scrollbar">
             <UiLocationCard
                 v-for="log in location.locationLogs"
                 :key="log.id"

@@ -1,5 +1,7 @@
 import type { MapPoint } from "#shared/types"
 
+import { CENTER_EUROPE } from "~~/shared/constants"
+
 export const useMapStore = defineStore("map", () => {
     const mapPoints = ref<MapPoint[]>([])
     const selectedPoint = ref<MapPoint | null>(null)
@@ -13,8 +15,13 @@ export const useMapStore = defineStore("map", () => {
 
         effect(() => {
             const firstPoint = mapPoints.value[0]
-            if (!firstPoint)
+            if (!firstPoint) {
+                map.map?.flyTo({
+                    center: CENTER_EUROPE,
+                    zoom: 2,
+                })
                 return
+            }
             const bounds = mapPoints.value.reduce((bounds, point) => {
                 return bounds.extend([point.long, point.lat])
             }, new LngLatBounds(

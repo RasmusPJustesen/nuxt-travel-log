@@ -83,7 +83,7 @@ defineShortcuts({
             }"
         >
             <template #loading>
-                <USkeleton class="h-6 w-full" />
+                <USkeleton class="h-6 w-full bg-muted" />
             </template>
             <template #location="{ item }: { item: NavigationMenuItem }">
                 <UButton

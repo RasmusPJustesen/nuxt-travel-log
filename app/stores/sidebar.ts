@@ -1,11 +1,12 @@
 import type { MapPoint } from "#shared/types"
+import type { RouteLocationRaw } from "vue-router"
 
 export type SidebarItem = {
     id: string
-    slug: string
+    slug?: string
     label: string
     icon: string
-    to?: string
+    to?: RouteLocationRaw
     mapPoint?: MapPoint | null
 }
 
