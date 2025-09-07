@@ -5,7 +5,6 @@ import z from "zod"
 import defineAuthenticatedEventHandler from "../../../utils/defined-authenticated-event-handler"
 
 export default defineAuthenticatedEventHandler(async (event) => {
-    // await new Promise(resolve => setTimeout(resolve, 2000)) // Simulate loading time
     const slug = getRouterParam(event, "slug") as string
     const location = await findLocation(slug, event.context.user.id)
 

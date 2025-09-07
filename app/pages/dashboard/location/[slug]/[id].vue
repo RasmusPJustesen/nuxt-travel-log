@@ -2,6 +2,8 @@
 import type { DropdownMenuItem } from "@nuxt/ui"
 import type { FetchError } from "ofetch"
 
+import formatDate from "#shared/formatDate"
+
 const route = useRoute()
 const locationStore = useLocationStore()
 const { currentLocationLog: locationLog, currentLocationLogStatus: status, currentLocationLogError: error } = storeToRefs(locationStore)
@@ -16,7 +18,7 @@ const dropdownItems = ref<DropdownMenuItem[]>([
     [{
         label: "Edit",
         icon: "i-lucide-folder-pen",
-        onSelect: () => navigateTo(`/dashboard/location/${route.params.slug}/edit`),
+        onSelect: () => navigateTo(`/dashboard/location/${route.params.slug}/${route.params.id}/edit`),
     }],
     [{
         label: "Delete",
@@ -29,22 +31,25 @@ const dropdownItems = ref<DropdownMenuItem[]>([
 async function confirmDelete() {
     try {
         deleting.value = true
-        await $fetch(`/api/locations/${route.params.slug}`, {
+        await $fetch(`/api/locations/${route.params.slug}/${route.params.id}`, {
             method: "DELETE",
         })
         deleteLocationLogModal.value = false
         toast.add({
-            title: "Location deleted",
-            description: "The location has been successfully deleted.",
+            title: "Log deleted",
+            description: "The log has been successfully deleted.",
             color: "success",
         })
-        navigateTo("/dashboard")
+        navigateTo({
+            name: "dashboard-location-slug",
+            params: { slug: route.params.slug },
+        })
     }
     catch (e) {
         const error = e as FetchError
         toast.add({
             title: "Error",
-            description: error.data?.statusMessage || error.statusMessage || "An error occurred while deleting the location.",
+            description: error.data?.statusMessage || error.statusMessage || "An error occurred while deleting the log.",
             color: "error",
         })
         console.error(error)
@@ -55,7 +60,13 @@ async function confirmDelete() {
 }
 
 onMounted(() => {
-    locationStore.refreshCurrentLocation()
+    locationStore.refreshCurrentLocationLog()
+})
+
+onBeforeRouteUpdate((to) => {
+    if (to.name === "dashboard-location-slug-id") {
+        locationStore.refreshCurrentLocationLog()
+    }
 })
 </script>
 
@@ -75,6 +86,14 @@ onMounted(() => {
             />
         </div>
         <div v-if="route.name === 'dashboard-location-slug-id' && locationLog && !loading" class="p-4">
+            <p class="text-xs italic text-muted">
+                <span v-if="locationLog.startedAt !== locationLog.endedAt">
+                    {{ formatDate(locationLog.startedAt) }} / {{ formatDate(locationLog.endedAt) }}
+                </span>
+                <span v-else>
+                    {{ formatDate(locationLog.startedAt) }}
+                </span>
+            </p>
             <div class="flex justify-between md:justify-start gap-4">
                 <h1 class="text-xl md:text-4xl font-bold">
                     {{ locationLog.name }}
@@ -101,11 +120,14 @@ onMounted(() => {
                 {{ locationLog.description }}
             </p>
         </div>
+        <div v-else>
+            <NuxtPage />
+        </div>
         <ConfirmationModal
             v-model:open="deleteLocationLogModal"
             :loading="deleting"
             title="Are you sure?"
-            description="Deleting this location will also delete all of the associated logs. This action cannot be undone."
+            :description="`You are about to delete the log '${locationLog?.name}'.`"
             confirmation-label="Yes, I am sure"
             cancel-label="Cancel"
             @close="deleteLocationLogModal = false"
