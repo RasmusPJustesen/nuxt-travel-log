@@ -146,7 +146,7 @@ defineShortcuts({
             v-model:open="deleteLocationModal"
             :loading="deleting"
             title="Are you sure?"
-            description="Deleting this location will also delete all of the associated logs. This action cannot be undone."
+            description="Deleting this location will also delete all of the associated logs."
             confirmation-label="Yes, I am sure"
             cancel-label="Cancel"
             @close="deleteLocationModal = false"

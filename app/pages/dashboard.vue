@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CURRENT_LOCATION_PAGES, EDIT_PAGES, LOCATION_PAGES } from "#shared/constants"
+import { CURRENT_LOCATION_LOG_PAGES, CURRENT_LOCATION_PAGES, EDIT_PAGES, LOCATION_PAGES } from "#shared/constants"
 
 definePageMeta({
     layout: "authenticated",
@@ -64,14 +64,42 @@ effect(() => {
             })
         }
     }
+    else if (CURRENT_LOCATION_LOG_PAGES.has(route.name?.toString() ?? "")) {
+        if (currentLocation.value && currentLocationStatus.value !== "pending") {
+            sidebarStore.sidebarTopItems = [
+                {
+                    id: "link-location",
+                    label: `Back to ${currentLocation.value.name}`,
+                    icon: "i-lucide-arrow-left",
+                    to: { name: "dashboard-location-slug", params: { slug: route.params.slug } },
+                },
+                {
+                    id: "link-view-location-log",
+                    label: "View Log",
+                    icon: "i-lucide-eye",
+                    to: { name: "dashboard-location-slug-id", params: { slug: route.params.slug, id: route.params.id } },
+                },
+                {
+                    id: "link-edit-location-log",
+                    label: "Edit Log",
+                    icon: "i-lucide-folder-pen",
+                    to: { name: "dashboard-location-slug-id-edit", params: { slug: route.params.slug, id: route.params.id } },
+                },
+            ]
+        }
+    }
 })
 
 if (LOCATION_PAGES.has(route.name?.toString() ?? "")) {
     await locationStore.refreshLocations()
 }
 
-if (CURRENT_LOCATION_PAGES.has(route.name?.toString() ?? "")) {
+if (CURRENT_LOCATION_PAGES.has(route.name?.toString() ?? "") || CURRENT_LOCATION_LOG_PAGES.has(route.name?.toString() ?? "")) {
     await locationStore.refreshCurrentLocation()
+}
+
+if (CURRENT_LOCATION_LOG_PAGES.has(route.name?.toString() ?? "")) {
+    await locationStore.refreshCurrentLocationLog()
 }
 
 defineShortcuts({

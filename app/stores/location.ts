@@ -1,7 +1,7 @@
 import type { MapPoint } from "#shared/types"
-import type { SelectLocationWithLogs } from "~~/server/lib/db/schema"
+import type { SelectLocationLog, SelectLocationWithLogs } from "~~/server/lib/db/schema"
 
-import { CURRENT_LOCATION_PAGES, LOCATION_PAGES } from "#shared/constants"
+import { CURRENT_LOCATION_LOG_PAGES, CURRENT_LOCATION_PAGES, LOCATION_PAGES } from "#shared/constants"
 import { createMapPointFromLocation, createMapPointFromLocationLog } from "~~/server/utils/map-points"
 
 export const useLocationStore = defineStore("location", () => {
@@ -11,9 +11,16 @@ export const useLocationStore = defineStore("location", () => {
     } = useLazyFetch("/api/locations")
 
     const locationUrlWithSlug = computed(() => `/api/locations/${route.params.slug}`)
+    const locationLogUrlWithSlugAndId = computed(() => `/api/locations/${route.params.slug}/${route.params.id}`)
 
     const { data: currentLocation, status: currentLocationStatus, error: currentLocationError, refresh: refreshCurrentLocation,
     } = useLazyFetch<SelectLocationWithLogs>(locationUrlWithSlug, {
+        immediate: false,
+        watch: false,
+    })
+
+    const { data: currentLocationLog, status: currentLocationLogStatus, error: currentLocationLogError, refresh: refreshCurrentLocationLog,
+    } = useLazyFetch<SelectLocationLog>(locationLogUrlWithSlugAndId, {
         immediate: false,
         watch: false,
     })
@@ -66,6 +73,10 @@ export const useLocationStore = defineStore("location", () => {
                 mapStore.mapPoints = [currentLocation.value]
             }
         }
+        else if (currentLocationLog.value && CURRENT_LOCATION_LOG_PAGES.has(route.name?.toString() || "")) {
+            sidebarStore.sidebarItems = []
+            mapStore.mapPoints = [currentLocationLog.value]
+        }
         sidebarStore.loading = locationsStatus.value === "pending" || currentLocationStatus.value === "pending"
 
         if (sidebarStore.loading) {
@@ -81,5 +92,9 @@ export const useLocationStore = defineStore("location", () => {
         currentLocationStatus,
         currentLocationError,
         refreshCurrentLocation,
+        currentLocationLog,
+        currentLocationLogStatus,
+        currentLocationLogError,
+        refreshCurrentLocationLog,
     }
 })

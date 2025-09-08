@@ -18,7 +18,10 @@ async function onSubmit(values: InsertLocationLog) {
 
 function onSubmitComplete() {
     toast.add({ title: "Success", description: `Location successfully added`, color: "success" })
-    navigateTo("/dashboard")
+    navigateTo({
+        name: "dashboard-location-slug",
+        params: { slug: route.params.slug },
+    })
 }
 
 const title = "Add Log"

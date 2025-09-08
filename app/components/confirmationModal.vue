@@ -1,7 +1,7 @@
 <script setup lang="ts">
 defineProps<{
     title: string
-    description: string
+    description?: string
     confirmationLabel: string
     cancelLabel: string
     loading: boolean
@@ -17,6 +17,7 @@ const open = defineModel<boolean>("open")
     <UModal
         v-model:open="open"
         :title="title"
+        :description="description"
     >
         <template #title>
             <h1 class="text-4xl font-bold">
@@ -25,7 +26,7 @@ const open = defineModel<boolean>("open")
         </template>
         <template #description>
             <p class="text-base">
-                Deleting this location will also delete all of the associated logs.
+                {{ description }}
             </p>
             <p class="text-base">
                 This action cannot be undone.
