@@ -53,7 +53,7 @@ function startViewTransition(event: MouseEvent) {
     <ClientOnly>
         <UButton
             :aria-label="`Switch to ${nextTheme} mode`"
-            :icon="`i-lucide-${nextTheme === 'dark' ? 'sun' : 'moon'}`"
+            :icon="`i-lucide-${nextTheme === 'dark' ? 'moon' : 'sun'}`"
             color="neutral"
             variant="ghost"
             size="sm"
