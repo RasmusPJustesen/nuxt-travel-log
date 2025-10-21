@@ -13,7 +13,7 @@ export default withNuxt(antfu({
         semi: false,
         quotes: "double",
     },
-    ignores: [".pnpm-store/**", "**/migrations/*", ".github/workflows/**", "**/*.yaml"],
+    ignores: [".pnpm-store/**", "**/migrations/*", ".github/workflows/**", "**/*.yaml", "**/*.yml"],
 }, {
     rules: {
         "vue/max-attributes-per-line": ["error", {

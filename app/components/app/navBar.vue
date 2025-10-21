@@ -29,9 +29,7 @@ const items = ref<NavigationMenuItem[][]>([
         class="mb-2"
     >
         <template v-if="!authStore.loading && !authStore.user" #colorMode>
-            <ClientOnly>
-                <AppColorModeButton />
-            </ClientOnly>
+            <AppColorModeButton />
         </template>
         <template #signIn>
             <AuthButton />
